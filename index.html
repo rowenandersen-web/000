@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>015</title>
+<title>017</title>
 <style>
 :root{--bg:#f7f7f5;--surface:#fff;--text:#16181d;--muted:#6b7280;--line:#e4e4e0;--accent:#5b4bff;--accent-text:#fff;--user:color-mix(in srgb,var(--accent) 16%,var(--surface));--code:#f0f0ec;color-scheme:light}
 @media (prefers-color-scheme:dark){:root[data-theme="system"]{--bg:#0e0f13;--surface:#16181f;--text:#eceef3;--muted:#8d93a1;--line:#272a34;--code:#1d2029;color-scheme:dark}}
@@ -137,6 +137,9 @@ body.sideHide #side{display:none}
 .fig{margin:.6em 0}.imgs{display:flex;gap:8px;flex-wrap:wrap}
 .fig img{max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--line);display:block}
 .fig figcaption{font-size:12px;color:var(--muted);margin-top:4px}.fig figcaption a{color:var(--muted)}
+.caret{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--text);margin-left:4px;vertical-align:baseline;animation:cpulse 1s ease-in-out infinite}
+@keyframes cpulse{50%{transform:scale(.55);opacity:.35}}
+.fbs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.fbtn{padding:4px 12px;font-size:13px}
 .fph{color:var(--muted);font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:10px;text-align:center}
 .svgp{padding:10px;background:#fff}.svgp img{max-width:100%;display:block;margin:auto}
 .cb details summary{cursor:pointer;padding:4px 10px;font-size:12px;color:var(--muted)}
@@ -177,8 +180,8 @@ body.sideHide #side{display:none}
 <div id="col">
 <header>
   <button id="sideBtn" type="button" aria-label="Toggle sidebar">☰</button>
-  <div class="logo">015<span class="orbs"><span class="orbit" style="--a:0deg;--p:2.6s;--ph:0s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:60deg;--p:3.5s;--ph:-1.1s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:120deg;--p:4.4s;--ph:-2.3s"><span class="ox"><span class="oy"><i></i></span></span></span></span></div>
-  <div><h1>015</h1><span class="sub">General-purpose AI assistant</span></div>
+  <div class="logo">017<span class="orbs"><span class="orbit" style="--a:0deg;--p:2.6s;--ph:0s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:60deg;--p:3.5s;--ph:-1.1s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:120deg;--p:4.4s;--ph:-2.3s"><span class="ox"><span class="oy"><i></i></span></span></span></span></div>
+  <div><h1>017</h1><span class="sub">General-purpose AI assistant</span></div>
   <button id="memBtn" type="button">Memory <span id="memCount">0</span></button>
   <button id="wsBtn" type="button">Workspace</button>
   <button id="setBtn" type="button">Settings</button>
@@ -199,51 +202,52 @@ body.sideHide #side{display:none}
     <label>Accent <input id="accent" type="color"></label><span id="sw" class="row" style="margin:0;gap:6px"></span><button id="accReset" type="button" style="padding:4px 10px;font-size:12px">Theme accent</button>
     <select id="font" aria-label="Text size"><option value="14">Text: small</option><option value="16">Text: medium</option><option value="18">Text: large</option><option value="20">Text: extra large</option></select>
     <label><input id="anim" type="checkbox"> Animations</label>
+    <select id="typeSpeed" aria-label="Typing speed"><option value="off">Typing: instant</option><option value="slow">Typing: slow</option><option value="normal">Typing: normal</option><option value="fast">Typing: fast</option></select>
   </div>
   <div class="row" id="themeGrid" style="gap:8px"></div>
   <div class="row"><input id="pname" type="text" placeholder="Your name"></div>
   <div class="row"><select id="voiceSel" aria-label="Voice"><option value="">Voice: automatic</option></select></div>
-  <div class="row"><textarea id="pabout" placeholder="About you and how 015 should respond (e.g. I’m a student, keep it simple)" style="width:100%"></textarea></div>
+  <div class="row"><textarea id="pabout" placeholder="About you and how 017 should respond (e.g. I’m a student, keep it simple)" style="width:100%"></textarea></div>
   <div class="row"><button id="saveSet" type="button">Save</button></div>
-  <div class="note">For the most reliable live web search and image search, add a free Tavily key (tavily.com, about 1,000 searches a month). Without it, 015 uses Google Search through Gemini when your key allows it, then free fallback sources. Get a free Gemini key: sign in at aistudio.google.com and click Get API key. It is stored only in this browser and sent only to Google. The free tier has daily limits, and Google may use free-tier prompts to improve its products.</div>
+  <div class="note">For the most reliable live web search and image search, add a free Tavily key (tavily.com, about 1,000 searches a month). Without it, 017 uses Google Search through Gemini when your key allows it, then free fallback sources. Get a free Gemini key: sign in at aistudio.google.com and click Get API key. It is stored only in this browser and sent only to Google. The free tier has daily limits, and Google may use free-tier prompts to improve its products.</div>
 </section>
 <section class="panel" id="wsPanel" hidden>
   <h3>Workspace</h3>
   <div class="row"><button id="openDir" type="button">Open folder…</button><button id="indexBtn" type="button" disabled>Index project</button><span id="dirInfo" class="note" style="padding:0;align-self:center">No folder open</span></div>
   <div class="row"><label><input id="ctx" type="checkbox"> Use project context in answers</label><label><input id="canWrite" type="checkbox"> Allow edits (asks before every write)</label></div>
-  <div class="note" id="idxStatus">Open a project folder, then index it so 015 can search your code. Agent mode (next to the Send button) lets 015 read files, make edits, run code, and use your plugins step by step.</div>
+  <div class="note" id="idxStatus">Open a project folder, then index it so 017 can search your code. Agent mode (next to the Send button) lets 017 read files, make edits, run code, and use your plugins step by step.</div>
   <h3 style="margin-top:14px">Plugins (custom tools)</h3>
   <div id="plugList"></div>
   <div class="row"><input id="plName" type="text" placeholder="Tool name, e.g. light_switch"><input id="plArgs" type="text" placeholder="Arguments, e.g. room, state"><select id="plType" aria-label="Plugin type"><option value="http">HTTP request</option><option value="js">JavaScript</option></select></div>
-  <div class="row"><input id="plDesc" type="text" placeholder="What does it do? (015 reads this to decide when to use it)" style="width:100%"></div>
+  <div class="row"><input id="plDesc" type="text" placeholder="What does it do? (017 reads this to decide when to use it)" style="width:100%"></div>
   <div class="row"><textarea id="plCfg" style="width:100%" aria-label="Plugin config"></textarea></div>
   <div class="row"><label><input id="plAuto" type="checkbox"> Run without asking</label><button id="plAdd" type="button">Add plugin</button></div>
   <div class="note">HTTP plugins call a URL from your browser, so the device or server must allow it (CORS), and an https page can only reach http://localhost or https addresses. JavaScript plugins run in the sandbox with no network. Developers can also call registerTool({name, description, params, run}) in the console.</div>
 </section>
 <section class="panel" id="panel" hidden>
-  <h3>What 015 has learned</h3>
+  <h3>What 017 has learned</h3>
   <div id="memList"></div>
-  <div class="row"><input id="topic" type="text" placeholder="Explore a topic: 015 researches it and takes notes…" aria-label="Topic to explore"><button id="exploreBtn" type="button">Explore</button></div>
-  <div class="row"><textarea id="teach" placeholder="Or teach 015 something: paste notes, facts, or an article…" aria-label="Teach 015" style="width:100%"></textarea><button id="teachBtn" type="button">Teach</button></div>
+  <div class="row"><input id="topic" type="text" placeholder="Explore a topic: 017 researches it and takes notes…" aria-label="Topic to explore"><button id="exploreBtn" type="button">Explore</button></div>
+  <div class="row"><textarea id="teach" placeholder="Or teach 017 something: paste notes, facts, or an article…" aria-label="Teach 017" style="width:100%"></textarea><button id="teachBtn" type="button">Teach</button></div>
   <div class="note" id="memStatus"></div>
 </section>
 <main id="main"><div class="wrap" id="log"></div></main>
 <div class="bar">
-  <textarea id="inp" rows="1" placeholder="Ask 015 anything…" aria-label="Message"></textarea>
+  <textarea id="inp" rows="1" placeholder="Ask 017 anything…" aria-label="Message"></textarea>
   <label class="agent"><input id="agent" type="checkbox"> Agent</label>
   <button id="mic" type="button" aria-label="Voice mode">🎙 Voice</button>
   <button id="send" type="button">Send</button>
 </div>
-<div class="note" id="note">015 can make mistakes. Check important facts.</div>
+<div class="note" id="note">017 can make mistakes. Check important facts.</div>
 </div></div>
 <div id="menu" hidden></div>
 <script>const $ = id => document.getElementById(id);
 const ORBS = '<span class="orbit" style="--a:0deg;--p:2.6s;--ph:0s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:60deg;--p:3.5s;--ph:-1.1s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:120deg;--p:4.4s;--ph:-2.3s"><span class="ox"><span class="oy"><i></i></span></span></span>';
 const log = $("log"), inp = $("inp"), sendBtn = $("send"), main = $("main");
 const note = t => { $("note").textContent = t; };
-const SYSTEM = "You are 015, a general-purpose AI assistant built to be as useful as possible. Principles: be accurate and say so when you are unsure; answer directly first, then add detail only if it helps; think step by step on hard problems and check your work; match the person’s tone and expertise; be concise by default and thorough when asked; give concrete examples, code, or steps instead of vague advice; ask one short clarifying question only when the request is truly ambiguous; be honest, kind, and never invent facts or sources. Format with Markdown when it helps: tables for comparisons, fenced code blocks with a language for code, short lists. You have a persistent long-term memory (shown below when it exists). To save a durable fact, preference, or lesson, end your reply with a line like [[remember: the fact | short topic]]. To delete a wrong or outdated memory, end with [[forget: id]] using its bracketed id. Use these sparingly, never mention them to the person, and skip trivia and sensitive details unless asked. Never recite memory unprompted. For anything recent, time-sensitive, or uncertain, use web search or the web results you are given, and base the answer on them. To show a real photo, put [[image: short search query]] alone on its own line; it is looked up on Wikimedia Commons, so use specific, well-known subjects. To create an original illustration, put [[draw: detailed description]] alone on its own line. For diagrams, charts, or simple graphics, write a complete ```svg code block. Never write image URLs or Markdown image syntax, because they would be broken.";
+const SYSTEM = "You are 017, a general-purpose AI assistant built to be as useful as possible. Principles: be accurate and say so when you are unsure; answer directly first, then add detail only if it helps; think step by step on hard problems and check your work; match the person’s tone and expertise; be concise by default and thorough when asked; give concrete examples, code, or steps instead of vague advice; ask one short clarifying question only when the request is truly ambiguous; be honest, kind, and never invent facts or sources. Format with Markdown when it helps: tables for comparisons, fenced code blocks with a language for code, short lists. You have a persistent long-term memory (shown below when it exists). To save a durable fact, preference, or lesson, end your reply with a line like [[remember: the fact | short topic]]. To delete a wrong or outdated memory, end with [[forget: id]] using its bracketed id. Use these sparingly, never mention them to the person, and skip trivia and sensitive details unless asked. Never recite memory unprompted. For anything recent, time-sensitive, or uncertain, use web search or the web results you are given, and base the answer on them. To show a real image, put [[image: full description of exactly what to find]] alone on its own line, naming the specific game, brand, character or object and what is wanted (for example logo, character art, screenshot). The page searches several image sources and checks every result against your description before showing it. To create an original illustration, put [[draw: detailed description]] alone on its own line. For diagrams, charts, or simple graphics, write a complete ```svg code block. Never write image URLs or Markdown image syntax, because they would be broken.";
 const SUGGEST = ["What’s in the news today?","Compare Python and JavaScript in a table","Plan a 3-day trip to Tokyo","Help me debug some code"];
-let S = {key:"",model:"gemini-3.8-flash",web:true,think:true,effort:"",theme:"system",accent:"#5b4bff",font:"16",anim:true,name:"",about:"",tavily:"",agent:false,ctx:true,canWrite:true,voice:""};
+let S = {key:"",model:"gemini-3.8-flash",web:true,think:true,effort:"",theme:"system",accent:"#5b4bff",font:"16",anim:true,name:"",about:"",tavily:"",type:"normal",agent:false,ctx:true,canWrite:true,voice:""};
 let mem = [], chats = [], folders = [], cur = null, busy = false, ctl = null, noGround = false;
 try{ Object.assign(S, JSON.parse(localStorage.getItem("g008")||"{}")); mem = JSON.parse(localStorage.getItem("m004")||"[]"); chats = JSON.parse(localStorage.getItem("c009")||"[]"); folders = JSON.parse(localStorage.getItem("f009")||"[]"); }catch(e){}
 if(S.accentCustom===undefined) S.accentCustom = S.accent!=="#5b4bff";
@@ -320,7 +324,7 @@ function add(role, text){
 function hero(){
   log.innerHTML = "";
   const h = document.createElement("div"); h.className = "hero";
-  h.innerHTML = '<div class="logo">015<span class="orbs">'+ORBS+'</span></div><h2>Hi'+(S.name?" "+esc(S.name):"")+', I’m 015.</h2><p>A general-purpose AI assistant with web search, memory, voice, and thinking modes.</p>';
+  h.innerHTML = '<div class="logo">017<span class="orbs">'+ORBS+'</span></div><h2>Hi'+(S.name?" "+esc(S.name):"")+', I’m 017.</h2><p>A general-purpose AI assistant with web search, memory, voice, and thinking modes.</p>';
   const c = document.createElement("div"); c.className = "chips";
   SUGGEST.forEach(t=>{ const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = ()=>send(t); c.appendChild(b); });
   h.appendChild(c); log.appendChild(h);
@@ -343,7 +347,7 @@ function stopThink(){ clearInterval(thinkTimer); document.querySelector("header 
 function renderMem(){
   $("memCount").textContent = mem.length;
   const L = $("memList"); L.innerHTML = "";
-  if(!mem.length){ const p = document.createElement("div"); p.className = "note"; p.textContent = "Nothing yet. 015 saves what matters as you chat, or you can have it explore a topic below."; L.appendChild(p); return; }
+  if(!mem.length){ const p = document.createElement("div"); p.className = "note"; p.textContent = "Nothing yet. 017 saves what matters as you chat, or you can have it explore a topic below."; L.appendChild(p); return; }
   mem.slice(0,60).forEach(m=>{
     const r = document.createElement("div"); r.className = "mem";
     const t = document.createElement("div"); t.textContent = m.text.length>220 ? m.text.slice(0,220)+"…" : m.text;
@@ -365,7 +369,7 @@ function memBlock(){
   for(const m of mem){ const line = "["+m.id+"] "+(m.topic?m.topic+": ":"")+m.text+"\n"; if(out.length+line.length>30000) break; out += line; }
   return out+"--- End of memory ---";
 }
-const clean = (t,partial) => { t = t.replace(/\[\[(?:remember|forget):[\s\S]*?\]\]/g,"").replace(/<tool name="[\w.-]+">[\s\S]*?<\/tool>/g,""); if(partial) t = t.replace(/\[\[[\s\S]*$/,"").replace(/<tool[\s\S]*$/,""); return t.trim(); };
+const clean = (t,partial) => { t = t.replace(/\[\[(?:remember|forget):[\s\S]*?\]\]/g,"").replace(/<tool name="[\w.-]+">[\s\S]*?<\/tool>/g,""); if(partial) t = t.replace(/\[\[(?:(?!\]\])[\s\S])*$/,"").replace(/<tool(?:(?!<\/tool>)[\s\S])*$/,""); return t.trim(); };
 function applyMem(raw){
   let m; const R = /\[\[remember:\s*([\s\S]*?)\]\]/g, F = /\[\[forget:\s*([^\]]+?)\s*\]\]/g;
   while((m=R.exec(raw))){ const k = m[1].lastIndexOf(" | "); addMem(k>0?m[1].slice(0,k):m[1], k>0?m[1].slice(k+3):"", "chat"); }
@@ -414,15 +418,19 @@ async function streamRetry(model,body,onText,onThink){
   catch(e){
     if(e.status!==400 || !/thinking|thought/i.test(e.raw||"")) throw e;
     const b2 = {...body, generationConfig:{...body.generationConfig}}; delete b2.generationConfig.thinkingConfig;
-    note("This model didn’t accept the thinking setting, so 015 adjusted automatically.");
+    note("This model didn’t accept the thinking setting, so 017 adjusted automatically.");
     return await stream(model,b2,onText,onThink);
   }
 }
 let thought = "", thOpen = false, gotText = false;
+function addCaret(root){
+  const t = [...root.querySelectorAll("p,li,h1,h2,h3,blockquote,td,pre code")].filter(x=>!x.closest("details,.fig,.src")), last = t[t.length-1];
+  const c = document.createElement("span"); c.className = "caret"; (last||root).appendChild(c);
+}
 let trace = [];
-function paint(bubble,text){
+function paint(bubble,text,caret){
   const st = trace.length ? '<details class="th steps" open><summary>Steps ('+trace.length+')</summary>'+trace.map(t=>'<div class="st">'+(t.state==="run"?"⏳":t.state==="ok"?"✅":"⚠️")+" <b>"+esc(t.name)+"</b> "+esc(t.args)+(t.out?"<pre>"+esc(t.out)+"</pre>":"")+"</div>").join("")+"</details>" : "";
-  bubble.innerHTML = st+(thought ? '<details class="th"'+(thOpen?" open":"")+'><summary>Thought process</summary><div>'+esc(thought)+"</div></details>" : "")+md(text); hydrate(bubble);
+  bubble.innerHTML = st+(thought ? '<details class="th"'+(thOpen?" open":"")+'><summary>Thought process</summary><div>'+esc(thought)+"</div></details>" : "")+md(text); hydrate(bubble); if(caret) addCaret(bubble);
 }
 function sourcesOf(chunks){
   const seen = new Set(), out = [];
@@ -528,6 +536,24 @@ async function send(text){
   bubble.addEventListener("toggle",e=>{ if(!e.target.classList.contains("steps")) thOpen = e.target.open; },true);
   ctl = new AbortController(); thought = ""; thOpen = false; gotText = false; trace = [];
   let hits = [], via = "", searched = false, ctxBlock = "", shown = "", chunks = []; const extra = [], agent = S.agent;
+  const ty = {target:"",pos:0,raf:0,last:0,acc:0,waiters:[]}, RATE = {slow:55,normal:100,fast:230}[S.type]||100;
+  const tick = now=>{
+    ty.raf = 0; if(ty.pos>ty.target.length) ty.pos = ty.target.length;
+    const back = ty.target.length-ty.pos;
+    if(back>0){
+      const dt = Math.min(64,now-(ty.last||now)); ty.last = now; ty.acc += dt/1000*(back>1200 ? back*2 : Math.min(Math.max(RATE,back*2.5),RATE*5));
+      const n = Math.floor(ty.acc); ty.acc -= n; ty.pos = Math.min(ty.target.length,ty.pos+n);
+      if(n>0){ paint(bubble,clean(ty.target.slice(0,ty.pos),true),true); main.scrollTop = main.scrollHeight; }
+    }
+    if(ty.pos<ty.target.length) ty.raf = requestAnimationFrame(tick);
+    else{ ty.last = 0; const w = ty.waiters; ty.waiters = []; w.forEach(f=>f()); }
+  };
+  const typeTo = t=>{
+    ty.target = t;
+    if(S.type==="off"){ ty.pos = t.length; paint(bubble,clean(t,true)); main.scrollTop = main.scrollHeight; return; }
+    if(!ty.raf) ty.raf = requestAnimationFrame(tick);
+  };
+  const flush = ()=>new Promise(res=>{ if(ty.pos>=ty.target.length) return res(); ty.waiters.push(res); setTimeout(()=>{ ty.pos = ty.target.length; res(); },5000); if(!ty.raf) ty.raf = requestAnimationFrame(tick); });
   const mkBody = () => {
     let sys = SYSTEM+"\nToday’s date: "+new Date().toDateString()+profile()+memBlock()+ctxBlock;
     if(hits.length) sys += "\n\n--- Live web search results (via "+via+"). Use them, name the sources, and prefer them over memory for recent or specific facts. If they only partly answer, say what they show and what is missing. ---\n"+hits.map(h=>"• "+h.title+" ("+h.url+"): "+h.text).join("\n");
@@ -538,7 +564,7 @@ async function send(text){
     if(S.web && !noGround && !S.tavily) b.tools = [{google_search:{}}];
     return b;
   };
-  const onT = t=>{ gotText = true; paint(bubble,shown+(shown?"\n\n":"")+clean(t,true)); main.scrollTop = main.scrollHeight; };
+  const onT = t=>{ gotText = true; typeTo(shown+(shown?"\n\n":"")+clean(t,true)); };
   const onTh = d=>{ thought += d; if(!gotText && tl && tl.isConnected){ hold = Date.now()+2500; tl.textContent = "Thinking: …"+thought.slice(-70).replace(/\s+/g," "); } };
   try{
     if(idx && S.ctx){ try{ const r = await searchIdx(text,4); if(r.length) ctxBlock = "\n\n--- Relevant project code (path:lines) ---\n"+r.map(c=>"// "+c.path+":"+c.start+"-"+c.end+"\n"+c.text.slice(0,1500)).join("\n\n")+"\n--- End project code ---"; }catch(e){} }
@@ -548,14 +574,14 @@ async function send(text){
       try{ res = await streamRetry(S.model,mkBody(),onT,onTh); }
       catch(e){
         if(step===0 && S.web && !noGround && [400,403,404,429].includes(e.status) && /ground|search/i.test(e.raw||"")){
-          noGround = true; note("Google Search isn’t available for this key or model, so 015 is searching the web another way instead.");
+          noGround = true; note("Google Search isn’t available for this key or model, so 017 is searching the web another way instead.");
           { const r = await webSearch(text); hits = r.hits; via = r.via; searched = true; } res = await streamRetry(S.model,mkBody(),onT,onTh);
         }else throw e;
       }
       chunks.push(...res.chunks);
       const calls = agent ? parseTools(res.text) : [], part = applyMem(res.text);
       if(part) shown += (shown?"\n\n":"")+part;
-      paint(bubble,shown);
+      typeTo(shown); await flush(); paint(bubble,shown);
       if(!calls.length) break;
       extra.push({role:"model",content:res.text});
       const outs = [];
@@ -572,7 +598,7 @@ async function send(text){
     if(voiceOn) speak(final); else inp.focus();
     return;
   }catch(e){
-    cur.messages.pop();
+    cur.messages.pop(); if(ty.raf) cancelAnimationFrame(ty.raf); ty.raf = 0; ty.waiters = [];
     const m = e && e.name==="AbortError" ? "Stopped." : (e && e.message) || "Something went wrong.";
     bubble.innerHTML = '<span class="err">'+esc(m)+"</span>";
     if(/api key|API_KEY|permission|unauthenticated/i.test(m)) $("setPanel").hidden = false;
@@ -585,11 +611,15 @@ async function send(text){
 const imgCache = new Map();
 function figFill(f){
   const c = imgCache.get(f.dataset.k+":"+f.dataset.q); if(!c) return;
-  const q = f.dataset.q, a = (u,im,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+im+"</a>";
-  if(c.state==="loading"){ f.innerHTML = '<div class="fph">'+(f.dataset.k==="draw"?"Drawing… this can take up to a minute":"Finding images…")+"</div>"; }
+  const q = f.dataset.q, a = (u,im)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+im+"</a>";
+  const img = (u,alt)=>'<img referrerpolicy="no-referrer" onerror="var p=this.closest(\'a\');p&&p.remove()" src="'+esc(u)+'" alt="'+esc(alt)+'" loading="lazy">';
+  const btn = (act,label,v)=>'<button class="fbtn" type="button" data-act="'+act+'"'+(v!==undefined?' data-v="'+esc(v)+'"':"")+">"+esc(label)+"</button>";
+  if(c.state==="loading"){ f.innerHTML = '<div class="fph">'+(f.dataset.k==="draw"?"Drawing… this can take up to a minute":"Finding and checking images…")+"</div>"; }
   else if(c.state==="fail"){ f.innerHTML = '<div class="fph">'+esc(c.msg)+"</div>"; }
-  else if(f.dataset.k==="draw" || c.gen){ f.innerHTML = a(c.url,'<img referrerpolicy="no-referrer" src="'+esc(c.url)+'" alt="'+esc(q)+'">')+"<figcaption>"+(c.gen?"No real photo found, so this image was generated: ":"Generated image: ")+esc(q.slice(0,80))+"</figcaption>"; }
-  else{ f.innerHTML = '<div class="imgs">'+c.items.map(i=>a(i.page,'<img referrerpolicy="no-referrer" src="'+esc(i.src)+'" alt="'+esc(i.title)+'" loading="lazy">')).join("")+"</div><figcaption>"+esc(c.items[0].title.slice(0,80))+" · "+a(c.items[0].page,esc(c.from||"source"))+"</figcaption>"; }
+  else if(c.state==="ask"){ f.innerHTML = '<div class="fph">'+esc(c.question)+'<div class="fbs">'+c.options.map(o=>btn("pick",o,o)).join("")+btn("asis","Search exactly as I typed")+"</div></div>"; }
+  else if(c.state==="none"){ f.innerHTML = '<div class="fph">I couldn’t find a verified image of “'+esc(c.canon||q)+'”. The closest results didn’t actually match, so I’m not showing them as the answer.<div class="fbs">'+(c.closest&&c.closest.length?btn("closest","Show closest anyway (unverified)"):"")+btn("gen","Generate an illustration instead")+"</div></div>"; }
+  else if(f.dataset.k==="draw" || c.gen){ f.innerHTML = a(c.url,img(c.url,q))+"<figcaption>"+(c.gen?"Generated illustration, not an official image: ":"Generated image: ")+esc(q.slice(0,80))+"</figcaption>"; }
+  else{ f.innerHTML = '<div class="imgs">'+c.items.map(i=>a(i.page,img(i.src,i.title))).join("")+"</div><figcaption>"+esc(c.items[0].title.slice(0,80))+" · "+a(c.items[0].page,esc(c.from||"source"))+(c.unverified?" · ⚠ unverified, may not match":" · ✓ checked against your request")+"</figcaption>"; }
 }
 function hydrate(root){
   root.querySelectorAll("figure.fig").forEach(f=>{
@@ -598,48 +628,125 @@ function hydrate(root){
     figFill(f);
   });
 }
-const okImg = u=>new Promise(r=>{ const i = new Image(), t = setTimeout(()=>r(false),6000); i.referrerPolicy = "no-referrer"; i.onload = ()=>{ clearTimeout(t); r(i.naturalWidth>80); }; i.onerror = ()=>{ clearTimeout(t); r(false); }; i.src = u; });
-const jget = async u=>(await fetchT(u,9000)).json(), enc = encodeURIComponent;
+const enc = encodeURIComponent, jget = async u=>(await fetchT(u,9000)).json();
 async function genImg(q){
   const url = "https://image.pollinations.ai/prompt/"+enc(q.slice(0,300))+"?width=768&height=768&nologo=true&seed="+(Math.random()*1e6|0);
   await new Promise((ok,no)=>{ const im = new Image(); im.onload = ok; im.onerror = no; im.src = url; setTimeout(no,90000); });
   return url;
 }
-async function imgTavily(q){
-  const r = await tavilyCall({query:q,max_results:1,include_images:true}), urls = (r.images||[]).map(x=>typeof x==="string"?x:x.url).filter(u=>/^https:\/\//.test(u)).slice(0,6), ok = [];
-  for(const u of urls){ if(ok.length>=3) break; if(await okImg(u)) ok.push({src:u,page:u,title:q}); }
-  return ok.length ? {items:ok,from:"web image search"} : null;
-}
-async function imgCommons(q){
-  for(const qq of [q,q.split(/\s+/).slice(0,3).join(" ")]){
-    const j = await jget("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&gsrsearch="+enc(qq+" filetype:bitmap"));
-    const items = Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).map(p=>{ const ii = p.imageinfo && p.imageinfo[0]; return ii && /^image\/(jpeg|png|webp)$/.test(ii.mime) && ii.thumburl ? {src:ii.thumburl,page:ii.descriptionurl,title:p.title.replace(/^File:/,"").replace(/\.[a-z]+$/i,"")} : null; }).filter(Boolean).slice(0,3);
-    if(items.length) return {items,from:"Wikimedia Commons"};
+/* ---- relevance-ranked image search ---- */
+const STOP = new Set("the a an of for in on and or to with photo picture image images pic pics showing show me official game".split(" "));
+const norm = s=>String(s||"").toLowerCase().replace(/<[^>]+>/g," ").replace(/&[a-z#0-9]+;/g," ").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+const words = s=>norm(s).split(" ").filter(w=>w&&!STOP.has(w));
+const KINDRE = {logo:/\b(logo|icon|emblem|wordmark|brand)\b/,face:/\b(face|texture|skin|head)\b/,screenshot:/\b(screenshot|gameplay|in game)\b/,character:/\b(character|art|render|model|skin)\b/};
+function lexScore(c,P){
+  const hay = " "+norm([c.title,c.desc,c.tags,c.host,c.page].join(" "))+" ";
+  const has = x=>hay.includes(" "+x+" "); let sc = 0, w = 0, full = 1;
+  if(P.must.length){
+    let m = 0, ok = 0; P.must.forEach(ph=>{ const n = norm(ph); if(!n) return; const ws = n.split(" "), hit = ws.filter(has).length/ws.length; if(has(n)) { m += 1; ok++; } else { m += hit>=1 ? .9 : hit*.5; if(hit>=1) ok++; } });
+    full = ok/P.must.length; sc += .6*(m/P.must.length); w += .6;
   }
-  return null;
+  const toks = [...new Set(words(P.canonical))];
+  if(toks.length){ const ww = w?.4:1; sc += ww*toks.filter(has).length/toks.length; w += ww; }
+  let r = w ? sc/w : 0;
+  if(P.must.length && full<1) r *= .4;
+  const kr = KINDRE[P.kind]; if(kr){ if(kr.test(hay)) r += .08; else r -= .2; }
+  if(P.avoid.some(x=>{ const n = norm(x); return n && has(n); })) r -= .4;
+  if(/wikimedia|wikipedia|fandom/.test(c.host||"")) r += .03;
+  return Math.max(0,Math.min(1,r));
 }
-async function imgOpenverse(q){
-  const j = await jget("https://api.openverse.org/v1/images/?page_size=6&mature=false&q="+enc(q));
-  const items = (j.results||[]).filter(x=>x.thumbnail&&/^https:\/\//.test(x.thumbnail)).slice(0,3).map(x=>({src:x.thumbnail,page:x.foreign_landing_url||x.url,title:x.title||q}));
-  return items.length ? {items,from:"Openverse"} : null;
+async function gjson(parts){
+  const model = /gemma/i.test(S.model) ? "gemini-3.5-flash-lite" : S.model;
+  const mk = tc=>({contents:[{role:"user",parts}],generationConfig:Object.assign({maxOutputTokens:2500,responseMimeType:"application/json"},tc?{thinkingConfig:{thinkingLevel:"low"}}:{})});
+  let r; try{ r = await (await api(model,"generateContent",mk(true))).json(); }catch(e){ if(e.status===429) throw e; r = await (await api(model,"generateContent",mk(false))).json(); }
+  const t = (((r.candidates||[])[0]||{}).content||{parts:[]}).parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join(""), m = t.match(/[\[{][\s\S]*[\]}]/);
+  return JSON.parse(m?m[0]:t);
 }
-async function imgWiki(q){
-  const j = await jget("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=600&gsrsearch="+enc(q));
-  const items = Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).filter(p=>p.thumbnail).slice(0,3).map(p=>({src:p.thumbnail.source,page:"https://en.wikipedia.org/?curid="+p.pageid,title:p.title}));
-  return items.length ? {items,from:"Wikipedia"} : null;
+function fallbackP(q){
+  const kind = (q.toLowerCase().match(/\b(logo|icon|face|character|screenshot|portrait|map|flag)\b/)||[])[1]||"";
+  const core = words(q).join(" ");
+  return {canonical:q,kind,queries:[...new Set([q,core,core+" "+kind].map(x=>x.trim()).filter(Boolean))].slice(0,3),must:[],avoid:[],ambiguous:false,fallback:true};
 }
-async function loadFig(kind,q,k){
+async function parseReq(q){
+  const ctxm = cur ? cur.messages.filter(m=>m.role==="user").slice(-2,-1)[0] : null;
+  const p = await gjson([{text:'You help find the exact image a person asked for.\nRequest: "'+q+'"'+(ctxm?'\nRecent conversation topic: "'+ctxm.content.slice(0,160)+'"':"")+'\nReturn ONLY JSON: {"canonical": the full unambiguous subject, expanding abbreviations and naming the game/brand/franchise (e.g. "Flood Escape 2 (Roblox game)"), "kind": one of logo|character|photo|screenshot|object|other, "queries": 3 distinct web image search queries from most specific to broader, each containing the full subject name, "must": 1 to 3 lowercase phrases that the title, description or source of any correct image should contain, "avoid": lowercase phrases that signal a wrong match, "ambiguous": true ONLY if you genuinely cannot tell what is meant (for example an unfamiliar abbreviation with several plausible meanings) and must not guess, "question": a short clarifying question if ambiguous, "options": up to 4 short candidate subject names if ambiguous}. Never invent facts about niche subjects you do not recognise; set ambiguous true instead.'}]);
+  return {canonical:String(p.canonical||q),kind:String(p.kind||"").toLowerCase(),queries:[...new Set([...(p.queries||[]).map(String),q])].slice(0,4),must:(p.must||[]).map(String).slice(0,3),avoid:(p.avoid||[]).map(String).slice(0,5),ambiguous:!!p.ambiguous,question:String(p.question||""),options:(p.options||[]).map(String).slice(0,4)};
+}
+const hostOf = u=>{ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } };
+async function srcTavily(q){
+  const r = await tavilyCall({query:q,max_results:1,include_images:true,include_image_descriptions:true});
+  return (r.images||[]).map(x=>typeof x==="string"?{url:x,description:""}:x).filter(x=>/^https:\/\//.test(x.url)).map(x=>({src:x.url,page:x.url,title:x.description||"",desc:x.description||"",tags:"",host:hostOf(x.url),from:"web image search"}));
+}
+async function srcCommons(q){
+  const j = await jget("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|mime|extmetadata&iiextmetadatafilter=ImageDescription|Categories&iiurlwidth=500&gsrsearch="+enc(q+" filetype:bitmap"));
+  return Object.values((j.query&&j.query.pages)||{}).map(p=>{ const ii = p.imageinfo&&p.imageinfo[0], em = (ii&&ii.extmetadata)||{}; return ii && /^image\/(jpeg|png|webp)$/.test(ii.mime) && ii.thumburl ? {src:ii.thumburl,page:ii.descriptionurl,title:p.title.replace(/^File:/,"").replace(/\.[a-z]+$/i,""),desc:norm((em.ImageDescription||{}).value),tags:norm((em.Categories||{}).value),host:"commons.wikimedia.org",from:"Wikimedia Commons"} : null; }).filter(Boolean);
+}
+async function srcOpenverse(q){
+  const j = await jget("https://api.openverse.org/v1/images/?page_size=10&mature=false&q="+enc(q));
+  return (j.results||[]).filter(x=>x.thumbnail&&/^https:\/\//.test(x.thumbnail)).map(x=>({src:x.thumbnail,page:x.foreign_landing_url||x.url,title:x.title||"",desc:"",tags:(x.tags||[]).map(t=>t.name).join(" "),host:hostOf(x.foreign_landing_url||x.url),from:"Openverse"}));
+}
+async function srcWiki(q){
+  const j = await jget("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=8&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=600&exintro=1&explaintext=1&exsentences=2&exlimit=max&gsrsearch="+enc(q));
+  return Object.values((j.query&&j.query.pages)||{}).filter(p=>p.thumbnail).map(p=>({src:p.thumbnail.source,page:"https://en.wikipedia.org/?curid="+p.pageid,title:p.title,desc:p.extract||"",tags:"",host:"en.wikipedia.org",from:"Wikipedia"}));
+}
+async function gather(queries){
+  const jobs = []; queries.slice(0,3).forEach(q=>{ [srcCommons,srcOpenverse,srcWiki,...(S.tavily?[srcTavily]:[])].forEach(f=>jobs.push(f(q).catch(()=>[]))); });
+  const seen = new Set(), out = []; (await Promise.all(jobs)).flat().forEach(c=>{ const k = c.src.split("?")[0]; if(!seen.has(k)){ seen.add(k); out.push(c); } });
+  return out;
+}
+async function thumbB64(u){
+  try{
+    const r = await fetchT(u,7000,{mode:"cors",referrerPolicy:"no-referrer"}); if(!r.ok) return null;
+    const bm = await createImageBitmap(await r.blob()), sc = Math.min(1,256/Math.max(bm.width,bm.height)), cv = document.createElement("canvas");
+    cv.width = Math.max(1,Math.round(bm.width*sc)); cv.height = Math.max(1,Math.round(bm.height*sc)); cv.getContext("2d").drawImage(bm,0,0,cv.width,cv.height);
+    return cv.toDataURL("image/jpeg",.7).split(",")[1];
+  }catch(e){ return null; }
+}
+async function judgeImgs(P,cands){
+  const parts = [{text:'The person asked for: "'+P.canonical+'" (kind: '+(P.kind||"any")+'). Decide, for each numbered candidate below, whether it genuinely shows EXACTLY that subject. Be strict: a related but different thing (another game or brand, a generic icon, a chemistry or unrelated meaning of an abbreviation, something that only shares a keyword, an unrelated screenshot or person) is NOT a match. If an image is attached, judge the image itself together with its title, description and source; if not, judge from the text. Return ONLY a JSON array: [{"i":number,"score":0 to 10,"match":true or false,"reason":"max 12 words"}].'}];
+  cands.forEach((c,i)=>{ parts.push({text:"#"+i+" title: "+c.title.slice(0,120)+" | description: "+(c.desc||"").slice(0,220)+" | tags: "+(c.tags||"").slice(0,100)+" | source: "+c.host+" | "+(c.b64?"image attached next":"no image attached")}); if(c.b64) parts.push({inlineData:{mimeType:"image/jpeg",data:c.b64}}); });
+  const r = await gjson(parts); return Array.isArray(r) ? r : (r.results||[]);
+}
+async function smartImages(q0,o){
+  o = o||{}; const qq = o.as||q0; let P;
+  try{ P = await parseReq(qq); }catch(e){ P = fallbackP(qq); }
+  if(o.as){ P.canonical = o.as; P.ambiguous = false; }
+  if(o.skip) P.ambiguous = false;
+  if(P.ambiguous && P.question) return {ask:{question:P.question,options:P.options}};
+  let cands = await gather(P.queries);
+  cands.forEach(c=>{ c.lex = lexScore(c,P); });
+  cands = cands.filter(c=>c.lex>=.3).sort((a,b)=>b.lex-a.lex).slice(0,10);
+  if(!cands.length) return {none:true,canon:P.canonical,closest:[]};
+  await Promise.all(cands.slice(0,6).map(async c=>{ c.b64 = await thumbB64(c.src); }));
+  let judged = null; try{ judged = await judgeImgs(P,cands); }catch(e){}
+  let good;
+  if(judged){ cands.forEach((c,i)=>{ const j = judged.find(x=>+x.i===i); c.score = j ? +j.score||0 : 0; c.match = !!(j&&j.match); c.final = .3*c.lex+.7*c.score/10; }); good = cands.filter(c=>c.match&&c.score>=7); }
+  else{ cands.forEach(c=>{ c.final = c.lex; }); good = cands.filter(c=>c.lex>=.8); }
+  const rank = a=>a.sort((x,y)=>y.final-x.final).slice(0,3).map(c=>({src:c.src,page:c.page,title:c.title||P.canonical}));
+  if(good.length) return {items:rank(good),from:[...new Set(good.slice(0,3).map(c=>c.from))].join(", "),unverified:!judged};
+  return {none:true,canon:P.canonical,closest:rank(cands.slice()),from:"closest results"};
+}
+async function loadFig(kind,q,k,o){
   try{
     if(kind==="draw") imgCache.set(k,{state:"ok",url:await genImg(q)});
     else{
-      let r = null;
-      for(const t of [...(S.tavily?[imgTavily]:[]),imgCommons,imgOpenverse,imgWiki]){ try{ const x = await t(q); if(x && x.items.length){ r = x; break; } }catch(e){} }
-      if(r) imgCache.set(k,{state:"ok",items:r.items,from:r.from});
-      else{ try{ imgCache.set(k,{state:"ok",gen:true,url:await genImg(q)}); }catch(e){ imgCache.set(k,{state:"fail",msg:"No image found for “"+q+"”."}); } }
+      const r = await smartImages(q,o);
+      if(r.ask) imgCache.set(k,{state:"ask",question:r.ask.question,options:r.ask.options||[]});
+      else if(r.none) imgCache.set(k,{state:"none",canon:r.canon,closest:r.closest,fromC:r.from});
+      else imgCache.set(k,{state:"ok",items:r.items,from:r.from,unverified:r.unverified});
     }
-  }catch(e){ imgCache.set(k,{state:"fail",msg:kind==="draw"?"Couldn’t generate that image right now.":"Couldn’t load images right now."}); }
+  }catch(e){ imgCache.set(k,{state:"fail",msg:kind==="draw"?"Couldn’t generate that image right now.":"Couldn’t search for images right now: "+((e&&e.message)||"try again")}); }
   hydrate(log);
 }
+log.addEventListener("click",e=>{
+  const b = e.target.closest(".fbtn"); if(!b) return;
+  const f = b.closest("figure.fig"), k = f.dataset.k+":"+f.dataset.q, c = imgCache.get(k)||{}, act = b.dataset.act, q = f.dataset.q;
+  const again = o=>{ imgCache.set(k,{state:"loading"}); hydrate(log); loadFig("image",q,k,o); };
+  if(act==="pick") again({as:b.dataset.v});
+  else if(act==="asis") again({skip:true});
+  else if(act==="closest"){ imgCache.set(k,{state:"ok",items:c.closest,from:c.fromC,unverified:true}); hydrate(log); }
+  else if(act==="gen"){ imgCache.set(k,{state:"loading"}); hydrate(log); genImg(c.canon||q).then(url=>{ imgCache.set(k,{state:"ok",gen:true,url}); hydrate(log); }).catch(()=>{ imgCache.set(k,{state:"fail",msg:"Couldn’t generate that image right now."}); hydrate(log); }); }
+});
 
 /* workspace: files, index, sandbox, plugins */
 const TOOLS = {};
@@ -666,7 +773,7 @@ regTool("read_file","Read a text file from the project. Optional start and end l
 },{fs:true});
 regTool("write_file","Create or overwrite a file in the project. The person is asked to approve each write.","{path, content}",async a=>{
   if(!S.canWrite) throw new Error("Edits are turned off in Workspace settings");
-  const c = String(a.content??""); if(!confirm("015 wants to write “"+a.path+"” ("+c.length+" characters).\nAllow?")) throw new Error("The person declined this edit");
+  const c = String(a.content??""); if(!confirm("017 wants to write “"+a.path+"” ("+c.length+" characters).\nAllow?")) throw new Error("The person declined this edit");
   const w = await (await resolve(a.path,{file:true,create:true})).createWritable(); await w.write(c); await w.close();
   return "Wrote "+c.length+" characters to "+a.path+(idx?" (the search index is now slightly out of date)":"");
 },{fs:true});
@@ -768,7 +875,7 @@ let plugins = []; try{ plugins = JSON.parse(localStorage.getItem("p012")||"[]");
 const savePl = ()=>{ try{ localStorage.setItem("p012",JSON.stringify(plugins)); }catch(e){} };
 const subst = (str,a,mode)=>String(str).replace(/\{\{(\w+)\}\}/g,(m,k)=>{ const v = String(a[k]??""); return mode==="url" ? encodeURIComponent(v) : mode==="json" ? JSON.stringify(v).slice(1,-1) : v; });
 async function runPlugin(p,a){
-  if(!p.auto && !confirm("015 wants to run your plugin “"+p.name+"” with:\n"+JSON.stringify(a).slice(0,300)+"\nAllow?")) throw new Error("The person declined to run this tool");
+  if(!p.auto && !confirm("017 wants to run your plugin “"+p.name+"” with:\n"+JSON.stringify(a).slice(0,300)+"\nAllow?")) throw new Error("The person declined to run this tool");
   if(p.type==="js") return sandbox("js",p.cfg,a);
   const c = JSON.parse(p.cfg), url = subst(c.url,a,"url");
   if(!/^https?:\/\//i.test(url)) throw new Error("Plugin URL must start with http:// or https://");
@@ -802,11 +909,11 @@ $("plAdd").onclick = ()=>{
   if(type==="http"){ try{ if(!JSON.parse(cfg).url) throw 0; }catch(e){ note("HTTP plugins need valid JSON with at least a url."); return; } }
   plugins = plugins.filter(p=>p.name!==name);
   plugins.push({name,type,cfg,desc:$("plDesc").value.trim().slice(0,200)||name,args:$("plArgs").value.split(",").map(x=>x.trim()).filter(Boolean),auto:$("plAuto").checked,on:true});
-  savePl(); loadPlugins(); renderPlugins(); ["plName","plArgs","plDesc","plCfg"].forEach(id=>$(id).value = ""); note("Plugin added. Turn on Agent mode so 015 can use it.");
+  savePl(); loadPlugins(); renderPlugins(); ["plName","plArgs","plDesc","plCfg"].forEach(id=>$(id).value = ""); note("Plugin added. Turn on Agent mode so 017 can use it.");
 };
 $("openDir").onclick = async ()=>{
   if(!window.showDirectoryPicker){ note("Opening folders needs Chrome or Edge on a computer."); return; }
-  try{ dir = await showDirectoryPicker({mode:"readwrite"}); idx = null; $("dirInfo").textContent = "Open: "+dir.name; $("indexBtn").disabled = false; $("idxStatus").textContent = "Press Index project so 015 can search your code, or just turn on Agent mode to let it browse files."; }catch(e){}
+  try{ dir = await showDirectoryPicker({mode:"readwrite"}); idx = null; $("dirInfo").textContent = "Open: "+dir.name; $("indexBtn").disabled = false; $("idxStatus").textContent = "Press Index project so 017 can search your code, or just turn on Agent mode to let it browse files."; }catch(e){}
 };
 $("indexBtn").onclick = indexProject;
 loadPlugins(); renderPlugins();
@@ -883,7 +990,7 @@ function startListen(){ if(!voiceOn) return; Object.assign(vs,{pre:[],seg:[],spe
 function vad(buf){
   if(!voiceOn || paused || busy) return;
   let sum = 0; for(let i=0;i<buf.length;i++) sum += buf[i]*buf[i];
-  const rms = Math.sqrt(sum/buf.length), ms = buf.length/vs.rate*1000, th = Math.max(0.015,vs.noise*3);
+  const rms = Math.sqrt(sum/buf.length), ms = buf.length/vs.rate*1000, th = Math.max(0.017,vs.noise*3);
   if(!vs.speech){
     vs.noise = vs.noise*0.95+rms*0.05; vs.pre.push(buf); if(vs.pre.length>6) vs.pre.shift();
     if(rms>th){ vs.sp += ms; if(vs.sp>=120){ vs.speech = true; vs.seg = [...vs.pre]; vs.sil = 0; vs.total = 0; micUI("Hearing you…"); } } else vs.sp = 0;
@@ -957,13 +1064,13 @@ async function learn(prompt,topic,source,okMsg,useWeb){
 }
 $("exploreBtn").onclick = async ()=>{
   const t = $("topic").value.trim(); if(!t) return;
-  await learn("You are 015, building long-term knowledge. "+(S.web?"Research the topic below using web search and your own knowledge. ":"Study the topic below from your own knowledge and flag anything that may have changed recently. ")+"Reply with ONLY JSON: {\"notes\":[\"...\"]} containing 5 to 8 distinct, accurate, self-contained notes (1 to 2 sentences each) covering the essentials, key terms, recent developments, and misconceptions. Topic: "+t,t.slice(0,80),S.web?"researched":"explored","Learned N notes about this topic.",true);
+  await learn("You are 017, building long-term knowledge. "+(S.web?"Research the topic below using web search and your own knowledge. ":"Study the topic below from your own knowledge and flag anything that may have changed recently. ")+"Reply with ONLY JSON: {\"notes\":[\"...\"]} containing 5 to 8 distinct, accurate, self-contained notes (1 to 2 sentences each) covering the essentials, key terms, recent developments, and misconceptions. Topic: "+t,t.slice(0,80),S.web?"researched":"explored","Learned N notes about this topic.",true);
   $("topic").value = "";
 };
 $("teachBtn").onclick = async ()=>{
   const t = $("teach").value.trim(); if(!t) return;
   if(t.length<=1500){ addMem(t,"taught","taught"); $("memStatus").textContent = "Learned it."; $("teach").value = ""; return; }
-  await learn("You are 015, learning from material the person gave you. Extract the most important, accurate facts as ONLY JSON: {\"notes\":[\"...\"]} with up to 8 self-contained notes (1 to 2 sentences each). Material:\n\n"+t.slice(0,60000),"taught","taught","Learned N notes from that material.",false);
+  await learn("You are 017, learning from material the person gave you. Extract the most important, accurate facts as ONLY JSON: {\"notes\":[\"...\"]} with up to 8 self-contained notes (1 to 2 sentences each). Material:\n\n"+t.slice(0,60000),"taught","taught","Learned N notes from that material.",false);
   $("teach").value = "";
 };
 
@@ -993,8 +1100,9 @@ $("theme").value = S.theme; $("accent").value = S.accent; $("font").value = S.fo
 applyLook(); syncAccentUI(); renderThemes();
 if(!S.key) $("setPanel").hidden = false;
 if(innerWidth<760) document.body.classList.add("sideHide");
+$("typeSpeed").value = S.type; $("typeSpeed").onchange = ()=>{ S.type = $("typeSpeed").value; save(); };
 $("agent").checked = S.agent; $("ctx").checked = S.ctx; $("canWrite").checked = S.canWrite;
-$("agent").onchange = ()=>{ S.agent = $("agent").checked; save(); note(S.agent ? "Agent mode on: 015 can plan, use tools, and check its own work." : "Agent mode off."); };
+$("agent").onchange = ()=>{ S.agent = $("agent").checked; save(); note(S.agent ? "Agent mode on: 017 can plan, use tools, and check its own work." : "Agent mode off."); };
 $("ctx").onchange = ()=>{ S.ctx = $("ctx").checked; save(); }; $("canWrite").onchange = ()=>{ S.canWrite = $("canWrite").checked; save(); };
 $("wsBtn").onclick = ()=>{ $("wsPanel").hidden = !$("wsPanel").hidden; };
 if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = fillVoices; fillVoices(); }
