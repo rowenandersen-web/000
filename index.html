@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>010</title>
+<title>012</title>
 <style>
 :root{--bg:#f7f7f5;--surface:#fff;--text:#16181d;--muted:#6b7280;--line:#e4e4e0;--accent:#5b4bff;--accent-text:#fff;--user:color-mix(in srgb,var(--accent) 16%,var(--surface));--code:#f0f0ec;color-scheme:light}
 @media (prefers-color-scheme:dark){:root[data-theme="system"]{--bg:#0e0f13;--surface:#16181f;--text:#eceef3;--muted:#8d93a1;--line:#272a34;--code:#1d2029;color-scheme:dark}}
@@ -85,6 +85,16 @@ body.sideHide #side{display:none}
 .ch{display:flex;justify-content:space-between;align-items:center;padding:3px 10px;background:var(--code);font-size:12px;color:var(--muted)}
 .cb pre{margin:0;border-radius:0;background:var(--code)}.cp{padding:2px 10px;font-size:12px}
 .tc{color:var(--muted);font-style:italic}.ts{color:#2a9d6b}.tn{color:#d98324}.tk{color:var(--accent);font-weight:600}
+.rn{padding:2px 10px;font-size:12px}.out{margin:0;padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;white-space:pre-wrap;max-height:200px;overflow:auto}
+.steps div.st{max-height:none;margin-top:6px}.st pre{margin:4px 0 0;max-height:120px;overflow:auto;font-size:12px;background:var(--code);padding:6px;border-radius:6px;white-space:pre-wrap}
+.agent{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted);height:48px;white-space:nowrap}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.pl small{color:var(--muted);display:block}
+.fig{margin:.6em 0}.imgs{display:flex;gap:8px;flex-wrap:wrap}
+.fig img{max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--line);display:block}
+.fig figcaption{font-size:12px;color:var(--muted);margin-top:4px}.fig figcaption a{color:var(--muted)}
+.fph{color:var(--muted);font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.svgp{padding:10px;background:#fff}.svgp img{max-width:100%;display:block;margin:auto}
+.cb details summary{cursor:pointer;padding:4px 10px;font-size:12px;color:var(--muted)}
 .panel{border-bottom:1px solid var(--line);background:var(--surface);padding:14px 20px;max-height:55vh;overflow-y:auto}
 .panel h3{margin:0 0 6px;font-size:15px}
 .panel .row{display:flex;gap:8px;margin:10px 0 0;align-items:flex-start;flex-wrap:wrap}
@@ -122,9 +132,10 @@ body.sideHide #side{display:none}
 <div id="col">
 <header>
   <button id="sideBtn" type="button" aria-label="Toggle sidebar">☰</button>
-  <div class="logo">010<i class="lb"></i><i class="lb"></i><i class="lb"></i></div>
-  <div><h1>010</h1><span class="sub">General-purpose AI assistant</span></div>
+  <div class="logo">012<i class="lb"></i><i class="lb"></i><i class="lb"></i></div>
+  <div><h1>012</h1><span class="sub">General-purpose AI assistant</span></div>
   <button id="memBtn" type="button">Memory <span id="memCount">0</span></button>
+  <button id="wsBtn" type="button">Workspace</button>
   <button id="setBtn" type="button">Settings</button>
 </header>
 <section class="panel" id="setPanel" hidden>
@@ -144,32 +155,47 @@ body.sideHide #side{display:none}
     <label><input id="anim" type="checkbox"> Animations</label>
   </div>
   <div class="row"><input id="pname" type="text" placeholder="Your name"></div>
-  <div class="row"><textarea id="pabout" placeholder="About you and how 010 should respond (e.g. I’m a student, keep it simple)" style="width:100%"></textarea></div>
+  <div class="row"><select id="voiceSel" aria-label="Voice"><option value="">Voice: automatic</option></select></div>
+  <div class="row"><textarea id="pabout" placeholder="About you and how 012 should respond (e.g. I’m a student, keep it simple)" style="width:100%"></textarea></div>
   <div class="row"><button id="saveSet" type="button">Save</button></div>
   <div class="note">Get a free key: sign in at aistudio.google.com and click Get API key. It is stored only in this browser and sent only to Google. The free tier has daily limits, and Google may use free-tier prompts to improve its products.</div>
 </section>
+<section class="panel" id="wsPanel" hidden>
+  <h3>Workspace</h3>
+  <div class="row"><button id="openDir" type="button">Open folder…</button><button id="indexBtn" type="button" disabled>Index project</button><span id="dirInfo" class="note" style="padding:0;align-self:center">No folder open</span></div>
+  <div class="row"><label><input id="ctx" type="checkbox"> Use project context in answers</label><label><input id="canWrite" type="checkbox"> Allow edits (asks before every write)</label></div>
+  <div class="note" id="idxStatus">Open a project folder, then index it so 012 can search your code. Agent mode (next to the Send button) lets 012 read files, make edits, run code, and use your plugins step by step.</div>
+  <h3 style="margin-top:14px">Plugins (custom tools)</h3>
+  <div id="plugList"></div>
+  <div class="row"><input id="plName" type="text" placeholder="Tool name, e.g. light_switch"><input id="plArgs" type="text" placeholder="Arguments, e.g. room, state"><select id="plType" aria-label="Plugin type"><option value="http">HTTP request</option><option value="js">JavaScript</option></select></div>
+  <div class="row"><input id="plDesc" type="text" placeholder="What does it do? (012 reads this to decide when to use it)" style="width:100%"></div>
+  <div class="row"><textarea id="plCfg" style="width:100%" aria-label="Plugin config"></textarea></div>
+  <div class="row"><label><input id="plAuto" type="checkbox"> Run without asking</label><button id="plAdd" type="button">Add plugin</button></div>
+  <div class="note">HTTP plugins call a URL from your browser, so the device or server must allow it (CORS), and an https page can only reach http://localhost or https addresses. JavaScript plugins run in the sandbox with no network. Developers can also call registerTool({name, description, params, run}) in the console.</div>
+</section>
 <section class="panel" id="panel" hidden>
-  <h3>What 010 has learned</h3>
+  <h3>What 012 has learned</h3>
   <div id="memList"></div>
-  <div class="row"><input id="topic" type="text" placeholder="Explore a topic: 010 researches it and takes notes…" aria-label="Topic to explore"><button id="exploreBtn" type="button">Explore</button></div>
-  <div class="row"><textarea id="teach" placeholder="Or teach 010 something: paste notes, facts, or an article…" aria-label="Teach 010" style="width:100%"></textarea><button id="teachBtn" type="button">Teach</button></div>
+  <div class="row"><input id="topic" type="text" placeholder="Explore a topic: 012 researches it and takes notes…" aria-label="Topic to explore"><button id="exploreBtn" type="button">Explore</button></div>
+  <div class="row"><textarea id="teach" placeholder="Or teach 012 something: paste notes, facts, or an article…" aria-label="Teach 012" style="width:100%"></textarea><button id="teachBtn" type="button">Teach</button></div>
   <div class="note" id="memStatus"></div>
 </section>
 <main id="main"><div class="wrap" id="log"></div></main>
 <div class="bar">
-  <textarea id="inp" rows="1" placeholder="Ask 010 anything…" aria-label="Message"></textarea>
+  <textarea id="inp" rows="1" placeholder="Ask 012 anything…" aria-label="Message"></textarea>
+  <label class="agent"><input id="agent" type="checkbox"> Agent</label>
   <button id="mic" type="button" aria-label="Voice mode">🎙 Voice</button>
   <button id="send" type="button">Send</button>
 </div>
-<div class="note" id="note">010 can make mistakes. Check important facts.</div>
+<div class="note" id="note">012 can make mistakes. Check important facts.</div>
 </div></div>
 <div id="menu" hidden></div>
 <script>const $ = id => document.getElementById(id);
 const log = $("log"), inp = $("inp"), sendBtn = $("send"), main = $("main");
 const note = t => { $("note").textContent = t; };
-const SYSTEM = "You are 010, a general-purpose AI assistant built to be as useful as possible. Principles: be accurate and say so when you are unsure; answer directly first, then add detail only if it helps; think step by step on hard problems and check your work; match the person’s tone and expertise; be concise by default and thorough when asked; give concrete examples, code, or steps instead of vague advice; ask one short clarifying question only when the request is truly ambiguous; be honest, kind, and never invent facts or sources. Format with Markdown when it helps: tables for comparisons, fenced code blocks with a language for code, short lists. You have a persistent long-term memory (shown below when it exists). To save a durable fact, preference, or lesson, end your reply with a line like [[remember: the fact | short topic]]. To delete a wrong or outdated memory, end with [[forget: id]] using its bracketed id. Use these sparingly, never mention them to the person, and skip trivia and sensitive details unless asked. Never recite memory unprompted. For anything recent, time-sensitive, or uncertain, use web search or the web results you are given, and base the answer on them.";
+const SYSTEM = "You are 012, a general-purpose AI assistant built to be as useful as possible. Principles: be accurate and say so when you are unsure; answer directly first, then add detail only if it helps; think step by step on hard problems and check your work; match the person’s tone and expertise; be concise by default and thorough when asked; give concrete examples, code, or steps instead of vague advice; ask one short clarifying question only when the request is truly ambiguous; be honest, kind, and never invent facts or sources. Format with Markdown when it helps: tables for comparisons, fenced code blocks with a language for code, short lists. You have a persistent long-term memory (shown below when it exists). To save a durable fact, preference, or lesson, end your reply with a line like [[remember: the fact | short topic]]. To delete a wrong or outdated memory, end with [[forget: id]] using its bracketed id. Use these sparingly, never mention them to the person, and skip trivia and sensitive details unless asked. Never recite memory unprompted. For anything recent, time-sensitive, or uncertain, use web search or the web results you are given, and base the answer on them. To show a real photo, put [[image: short search query]] alone on its own line; it is looked up on Wikimedia Commons, so use specific, well-known subjects. To create an original illustration, put [[draw: detailed description]] alone on its own line. For diagrams, charts, or simple graphics, write a complete ```svg code block. Never write image URLs or Markdown image syntax, because they would be broken.";
 const SUGGEST = ["What’s in the news today?","Compare Python and JavaScript in a table","Plan a 3-day trip to Tokyo","Help me debug some code"];
-let S = {key:"",model:"gemini-3.8-flash",web:true,think:true,effort:"",theme:"system",accent:"#5b4bff",font:"16",anim:true,name:"",about:""};
+let S = {key:"",model:"gemini-3.8-flash",web:true,think:true,effort:"",theme:"system",accent:"#5b4bff",font:"16",anim:true,name:"",about:"",agent:false,ctx:true,canWrite:true,voice:""};
 let mem = [], chats = [], folders = [], cur = null, busy = false, ctl = null, noGround = false;
 try{ Object.assign(S, JSON.parse(localStorage.getItem("g008")||"{}")); mem = JSON.parse(localStorage.getItem("m004")||"[]"); chats = JSON.parse(localStorage.getItem("c009")||"[]"); folders = JSON.parse(localStorage.getItem("f009")||"[]"); }catch(e){}
 const save = () => { try{ localStorage.setItem("g008",JSON.stringify(S)); localStorage.setItem("m004",JSON.stringify(mem)); localStorage.setItem("c009",JSON.stringify(chats)); localStorage.setItem("f009",JSON.stringify(folders)); }catch(e){} };
@@ -193,7 +219,7 @@ function hl(code){
 function inl(s){
   const codes = [];
   s = s.replace(/`([^`]+)`/g,(m,c)=>{ codes.push(c); return "\u0000"+(codes.length-1)+"\u0000"; });
-  s = esc(s);
+  s = esc(s.replace(/!\[[^\]]*\]\([^)]*\)/g,"").replace(/\[\[(?:image|draw):[^\]]*\]\]/g,""));
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,t,u)=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+"</a>");
   s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,(m,p,u)=>p+'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+"</a>");
   s = s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/~~([^~]+)~~/g,"<del>$1</del>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
@@ -203,10 +229,12 @@ const cells = l => l.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
 function md(text){
   let out = "";
   text.split(/```/).forEach((p,i)=>{
-    if(i%2){ const nl = p.indexOf("\n"), lang = nl>=0 ? p.slice(0,nl).trim() : "", code = nl>=0 ? p.slice(nl+1) : p; out += '<div class="cb"><div class="ch"><span>'+esc(lang||"code")+'</span><button class="cp" type="button">Copy</button></div><pre><code>'+hl(code.replace(/\n$/,""))+"</code></pre></div>"; return; }
+    if(i%2){ const nl = p.indexOf("\n"), lang = nl>=0 ? p.slice(0,nl).trim() : "", code = nl>=0 ? p.slice(nl+1) : p; const body = "<pre><code>"+hl(code.replace(/\n$/,""))+"</code></pre>", isSvg = lang.toLowerCase()==="svg" && /^\s*<svg/i.test(code) && /<\/svg>/i.test(code);
+      out += '<div class="cb"><div class="ch"><span>'+esc(lang||"code")+'</span><span>'+(/^(js|javascript|python|py)$/i.test(lang)?'<button class="rn" type="button">Run</button> ':"")+'<button class="cp" type="button">Copy</button></span></div>'+(isSvg?'<div class="svgp"><img alt="Drawing" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(code)+'"></div><details><summary>Show code</summary>'+body+"</details>":body)+"</div>"; return; }
     const L = p.split("\n"); let list = null; const close = ()=>{ if(list){ out += "</"+list+">"; list = null; } };
     for(let k=0;k<L.length;k++){
       const line = L[k]; let m;
+      if((m=line.match(/^\s*\[\[(image|draw):\s*([^\]]+?)\s*\]\]\s*$/))){ close(); out += '<figure class="fig" data-k="'+m[1]+'" data-q="'+esc(m[2].slice(0,300))+'"><div class="fph">Loading…</div></figure>'; continue; }
       if(line.includes("|") && k+1<L.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[k+1])){
         close(); const hd = cells(line); let t = '<div class="tw"><table><thead><tr>'+hd.map(c=>"<th>"+inl(c)+"</th>").join("")+"</tr></thead><tbody>"; k += 2;
         while(k<L.length && L[k].includes("|")){ t += "<tr>"+cells(L[k]).map(c=>"<td>"+inl(c)+"</td>").join("")+"</tr>"; k++; }
@@ -227,13 +255,13 @@ function md(text){
 log.addEventListener("click",e=>{ const b = e.target.closest(".cp"); if(!b) return; const code = b.closest(".cb").querySelector("code").textContent; (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>{ b.textContent = "Copied"; setTimeout(()=>b.textContent="Copy",1500); }).catch(()=>{ b.textContent = "Select and copy"; }); });
 function add(role, text){
   const d = document.createElement("div"); d.className = "msg "+role;
-  if(role==="user") d.textContent = text; else d.innerHTML = md(text);
+  if(role==="user") d.textContent = text; else { d.innerHTML = md(text); hydrate(d); }
   log.appendChild(d); main.scrollTop = main.scrollHeight; return d;
 }
 function hero(){
   log.innerHTML = "";
   const h = document.createElement("div"); h.className = "hero";
-  h.innerHTML = '<div class="logo">010<i class="lb"></i><i class="lb"></i><i class="lb"></i></div><h2>Hi'+(S.name?" "+esc(S.name):"")+', I’m 010.</h2><p>A general-purpose AI assistant with web search, memory, voice, and thinking modes.</p>';
+  h.innerHTML = '<div class="logo">012<i class="lb"></i><i class="lb"></i><i class="lb"></i></div><h2>Hi'+(S.name?" "+esc(S.name):"")+', I’m 012.</h2><p>A general-purpose AI assistant with web search, memory, voice, and thinking modes.</p>';
   const c = document.createElement("div"); c.className = "chips";
   SUGGEST.forEach(t=>{ const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = ()=>send(t); c.appendChild(b); });
   h.appendChild(c); log.appendChild(h);
@@ -256,7 +284,7 @@ function stopThink(){ clearInterval(thinkTimer); document.querySelector("header 
 function renderMem(){
   $("memCount").textContent = mem.length;
   const L = $("memList"); L.innerHTML = "";
-  if(!mem.length){ const p = document.createElement("div"); p.className = "note"; p.textContent = "Nothing yet. 010 saves what matters as you chat, or you can have it explore a topic below."; L.appendChild(p); return; }
+  if(!mem.length){ const p = document.createElement("div"); p.className = "note"; p.textContent = "Nothing yet. 012 saves what matters as you chat, or you can have it explore a topic below."; L.appendChild(p); return; }
   mem.slice(0,60).forEach(m=>{
     const r = document.createElement("div"); r.className = "mem";
     const t = document.createElement("div"); t.textContent = m.text.length>220 ? m.text.slice(0,220)+"…" : m.text;
@@ -278,7 +306,7 @@ function memBlock(){
   for(const m of mem){ const line = "["+m.id+"] "+(m.topic?m.topic+": ":"")+m.text+"\n"; if(out.length+line.length>30000) break; out += line; }
   return out+"--- End of memory ---";
 }
-const clean = (t,partial) => { t = t.replace(/\[\[(?:remember|forget):[\s\S]*?\]\]/g,""); if(partial) t = t.replace(/\[\[[\s\S]*$/,""); return t.trim(); };
+const clean = (t,partial) => { t = t.replace(/\[\[(?:remember|forget):[\s\S]*?\]\]/g,"").replace(/<tool name="[\w.-]+">[\s\S]*?<\/tool>/g,""); if(partial) t = t.replace(/\[\[[\s\S]*$/,"").replace(/<tool[\s\S]*$/,""); return t.trim(); };
 function applyMem(raw){
   let m; const R = /\[\[remember:\s*([\s\S]*?)\]\]/g, F = /\[\[forget:\s*([^\]]+?)\s*\]\]/g;
   while((m=R.exec(raw))){ const k = m[1].lastIndexOf(" | "); addMem(k>0?m[1].slice(0,k):m[1], k>0?m[1].slice(k+3):"", "chat"); }
@@ -327,13 +355,15 @@ async function streamRetry(model,body,onText,onThink){
   catch(e){
     if(e.status!==400 || !/thinking|thought/i.test(e.raw||"")) throw e;
     const b2 = {...body, generationConfig:{...body.generationConfig}}; delete b2.generationConfig.thinkingConfig;
-    note("This model didn’t accept the thinking setting, so 010 adjusted automatically.");
+    note("This model didn’t accept the thinking setting, so 012 adjusted automatically.");
     return await stream(model,b2,onText,onThink);
   }
 }
 let thought = "", thOpen = false, gotText = false;
+let trace = [];
 function paint(bubble,text){
-  bubble.innerHTML = (thought ? '<details class="th"'+(thOpen?" open":"")+'><summary>Thought process</summary><div>'+esc(thought)+"</div></details>" : "")+md(text);
+  const st = trace.length ? '<details class="th steps" open><summary>Steps ('+trace.length+')</summary>'+trace.map(t=>'<div class="st">'+(t.state==="run"?"⏳":t.state==="ok"?"✅":"⚠️")+" <b>"+esc(t.name)+"</b> "+esc(t.args)+(t.out?"<pre>"+esc(t.out)+"</pre>":"")+"</div>").join("")+"</details>" : "";
+  bubble.innerHTML = st+(thought ? '<details class="th"'+(thOpen?" open":"")+'><summary>Thought process</summary><div>'+esc(thought)+"</div></details>" : "")+md(text); hydrate(bubble);
 }
 function sourcesOf(chunks){
   const seen = new Set(), out = [];
@@ -346,6 +376,27 @@ async function wiki(q){
   const j = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrsearch="+encodeURIComponent(q)+"&prop=extracts|info&exintro=1&explaintext=1&exlimit=max&inprop=url")).json();
   return Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).map(p=>({title:p.title,url:p.fullurl,text:(p.extract||"").slice(0,900)}));
 }
+function parseTools(raw){
+  const out = [], re = /<tool name="([\w.-]+)">([\s\S]*?)<\/tool>/g; let m;
+  while((m=re.exec(raw))){ let a = {}; try{ a = JSON.parse(m[2].trim()||"{}"); }catch(e){ a = {__error:"Arguments must be valid JSON"}; } out.push({name:m[1],args:a}); }
+  return out;
+}
+function agentDoc(){
+  const names = Object.values(TOOLS).filter(t=>!t.fs||dir).map(t=>"- "+t.name+" "+t.params+": "+t.desc).join("\n");
+  return "\n\n--- Agent mode ---\nYou can use tools. To call one, write <tool name=\"tool_name\">{JSON arguments}</tool> at the end of your reply (up to 3 per reply); you will receive the results and can continue. For any non-trivial task: first write a short numbered plan, then work through it step by step, checking each result. If a result shows an error or a wrong outcome, diagnose it and fix it before moving on. Test code with run_js or run_python before presenting it. Only change files when the person asked for changes. When you are done (no more tool calls), give a short summary of what you did and what you verified.\nAvailable tools:\n"+names;
+}
+async function runToolCall(c,refresh){
+  const t = TOOLS[c.name], tr = {name:c.name,args:JSON.stringify(c.args).slice(0,90),out:"",state:"run"}; trace.push(tr); refresh();
+  let out, ok = true;
+  try{
+    if(!t) throw new Error("Unknown tool. Available: "+Object.keys(TOOLS).join(", "));
+    if(c.args.__error) throw new Error(c.args.__error);
+    if(t.fs && !dir) throw new Error("No folder is open. Ask the person to open one in Workspace.");
+    out = String(await t.run(c.args));
+  }catch(e){ ok = false; out = "Error: "+((e&&e.message)||e); }
+  tr.out = out.slice(0,700); tr.state = ok ? "ok" : "err"; refresh();
+  return out.slice(0,12000);
+}
 async function send(text){
   text = (text||inp.value).trim();
   if(!text || busy) return;
@@ -357,31 +408,46 @@ async function send(text){
   cur.messages.push({role:"user",content:text}); add("user",text);
   inp.value = ""; inp.style.height = "auto"; busy = true; sendBtn.disabled = true;
   const bubble = add("bot",""); startThink(bubble);
-  bubble.addEventListener("toggle",e=>{ thOpen = e.target.open; },true);
-  ctl = new AbortController(); thought = ""; thOpen = false; gotText = false;
-  let hits = [];
+  bubble.addEventListener("toggle",e=>{ if(!e.target.classList.contains("steps")) thOpen = e.target.open; },true);
+  ctl = new AbortController(); thought = ""; thOpen = false; gotText = false; trace = [];
+  let hits = [], ctxBlock = "", shown = "", chunks = []; const extra = [], agent = S.agent;
   const mkBody = () => {
-    let sys = SYSTEM+"\nToday’s date: "+new Date().toDateString()+profile()+memBlock();
+    let sys = SYSTEM+"\nToday’s date: "+new Date().toDateString()+profile()+memBlock()+ctxBlock;
     if(hits.length) sys += "\n\n--- Web results from Wikipedia (use them when relevant and mention the source) ---\n"+hits.map(h=>"• "+h.title+": "+h.text).join("\n");
-    const b = {systemInstruction:{parts:[{text:sys}]},contents:cur.messages.map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),generationConfig:genConfig()};
+    if(agent) sys += agentDoc();
+    const turn = m=>({role:m.role==="assistant"||m.role==="model"?"model":"user",parts:[{text:m.content}]});
+    const b = {systemInstruction:{parts:[{text:sys}]},contents:[...cur.messages.map(turn),...extra.map(turn)],generationConfig:genConfig()};
     if(S.web && !noGround) b.tools = [{google_search:{}}];
     return b;
   };
-  const onT = t=>{ gotText = true; paint(bubble,clean(t,true)); main.scrollTop = main.scrollHeight; };
+  const onT = t=>{ gotText = true; paint(bubble,shown+(shown?"\n\n":"")+clean(t,true)); main.scrollTop = main.scrollHeight; };
   const onTh = d=>{ thought += d; if(!gotText && tl && tl.isConnected){ hold = Date.now()+2500; tl.textContent = "Thinking: …"+thought.slice(-70).replace(/\s+/g," "); } };
   try{
+    if(idx && S.ctx){ try{ const r = await searchIdx(text,4); if(r.length) ctxBlock = "\n\n--- Relevant project code (path:lines) ---\n"+r.map(c=>"// "+c.path+":"+c.start+"-"+c.end+"\n"+c.text.slice(0,1500)).join("\n\n")+"\n--- End project code ---"; }catch(e){} }
     if(S.web && noGround) hits = await wiki(text).catch(()=>[]);
-    let res;
-    try{ res = await streamRetry(S.model,mkBody(),onT,onTh); }
-    catch(e){
-      if(S.web && !noGround && [400,403,404,429].includes(e.status) && /ground|search/i.test(e.raw||"")){
-        noGround = true; note("Google Search isn’t available for this key or model, so 010 is using Wikipedia lookups instead.");
-        hits = await wiki(text).catch(()=>[]); res = await streamRetry(S.model,mkBody(),onT,onTh);
-      }else throw e;
+    for(let step=0; step<(agent?12:1); step++){
+      let res;
+      try{ res = await streamRetry(S.model,mkBody(),onT,onTh); }
+      catch(e){
+        if(step===0 && S.web && !noGround && [400,403,404,429].includes(e.status) && /ground|search/i.test(e.raw||"")){
+          noGround = true; note("Google Search isn’t available for this key or model, so 012 is using Wikipedia lookups instead.");
+          hits = await wiki(text).catch(()=>[]); res = await streamRetry(S.model,mkBody(),onT,onTh);
+        }else throw e;
+      }
+      chunks.push(...res.chunks);
+      const calls = agent ? parseTools(res.text) : [], part = applyMem(res.text);
+      if(part) shown += (shown?"\n\n":"")+part;
+      paint(bubble,shown);
+      if(!calls.length) break;
+      extra.push({role:"model",content:res.text});
+      const outs = [];
+      for(const c of calls.slice(0,3)) outs.push("["+c.name+"]\n"+await runToolCall(c,()=>paint(bubble,shown)));
+      extra.push({role:"user",content:"[Tool results]\n"+outs.join("\n\n")+"\n\nContinue: verify the results and fix any mistakes. Call more tools if needed, otherwise give the final answer."});
+      if(step===11){ shown += "\n\n(Stopped after 12 steps.)"; paint(bubble,shown); }
     }
-    const final = applyMem(res.text) || "(No reply)";
+    const final = shown || "(No reply)";
     paint(bubble,final);
-    const src = [...sourcesOf(res.chunks),...hits.map(h=>({url:h.url,title:h.title}))].slice(0,6);
+    const src = [...sourcesOf(chunks),...hits.map(h=>({url:h.url,title:h.title}))].slice(0,6);
     if(src.length){ const d = document.createElement("div"); d.className = "src"; d.append("Sources: "); src.forEach(x=>{ const a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = (x.title||"Source").slice(0,40); d.appendChild(a); }); bubble.appendChild(d); }
     cur.messages.push({role:"assistant",content:final}); cur.ts = Date.now(); save(); renderSide();
     stopThink(); busy = false; sendBtn.disabled = false; main.scrollTop = main.scrollHeight;
@@ -396,6 +462,208 @@ async function send(text){
   stopThink(); busy = false; sendBtn.disabled = false; main.scrollTop = main.scrollHeight;
   if(voiceOn) startListen();
 }
+
+/* images */
+const imgCache = new Map();
+function figFill(f){
+  const c = imgCache.get(f.dataset.k+":"+f.dataset.q); if(!c) return;
+  const q = f.dataset.q;
+  if(c.state==="loading"){ f.innerHTML = '<div class="fph">'+(f.dataset.k==="draw"?"Drawing… this can take up to a minute":"Finding images…")+"</div>"; }
+  else if(c.state==="fail"){ f.innerHTML = '<div class="fph">'+esc(c.msg)+"</div>"; }
+  else if(f.dataset.k==="draw"){ f.innerHTML = '<a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(c.url)+'" alt="'+esc(q)+'"></a><figcaption>Generated image: '+esc(q.slice(0,80))+"</figcaption>"; }
+  else{ f.innerHTML = '<div class="imgs">'+c.items.map(i=>'<a href="'+esc(i.page)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(i.src)+'" alt="'+esc(i.title)+'" loading="lazy"></a>').join("")+'</div><figcaption>'+esc(c.items[0].title.slice(0,80))+' · <a href="'+esc(c.items[0].page)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>'; }
+}
+function hydrate(root){
+  root.querySelectorAll("figure.fig").forEach(f=>{
+    const k = f.dataset.k+":"+f.dataset.q;
+    if(!imgCache.has(k)){ imgCache.set(k,{state:"loading"}); loadFig(f.dataset.k,f.dataset.q,k); }
+    figFill(f);
+  });
+}
+async function loadFig(kind,q,k){
+  try{
+    if(kind==="draw"){
+      const url = "https://image.pollinations.ai/prompt/"+encodeURIComponent(q)+"?width=768&height=768&nologo=true&seed="+(Math.random()*1e6|0);
+      await new Promise((ok,no)=>{ const im = new Image(); im.onload = ok; im.onerror = no; im.src = url; setTimeout(no,90000); });
+      imgCache.set(k,{state:"ok",url});
+    }else{
+      const j = await (await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&gsrsearch="+encodeURIComponent(q+" filetype:bitmap"))).json();
+      const items = Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).map(p=>{ const ii = p.imageinfo && p.imageinfo[0]; return ii && /^image\/(jpeg|png|webp)$/.test(ii.mime) && ii.thumburl ? {src:ii.thumburl,page:ii.descriptionurl,title:p.title.replace(/^File:/,"").replace(/\.[a-z]+$/i,"")} : null; }).filter(Boolean).slice(0,3);
+      imgCache.set(k, items.length ? {state:"ok",items} : {state:"fail",msg:"No image found for “"+q+"”."});
+    }
+  }catch(e){ imgCache.set(k,{state:"fail",msg:kind==="draw"?"Couldn’t generate that image right now.":"Couldn’t load images right now."}); }
+  hydrate(log);
+}
+
+/* workspace: files, index, sandbox, plugins */
+const TOOLS = {};
+function regTool(name,desc,params,run,o){ TOOLS[name] = Object.assign({name,desc,params,run},o||{}); }
+window.registerTool = d=>regTool(d.name,d.description||"",d.params||"",d.run,{});
+let dir = null, idx = null;
+const SKIP = new Set(["node_modules","dist","build","__pycache__","venv","target","vendor"]), TEXTF = /\.(js|jsx|ts|tsx|mjs|py|java|c|h|cpp|cs|go|rs|rb|php|html|css|scss|json|md|txt|yml|yaml|toml|sh|sql|kt|swift|vue|svelte|xml)$/i;
+async function resolve(path,o){
+  o = o||{}; const parts = String(path||"").split("/").filter(p=>p&&p!==".");
+  if(parts.some(p=>p===".."||p.includes("\\"))) throw new Error("Paths must stay inside the project folder");
+  const last = o.file ? parts.pop() : null; let h = dir;
+  for(const p of parts) h = await h.getDirectoryHandle(p,{create:!!o.create});
+  return o.file ? h.getFileHandle(last,{create:!!o.create}) : h;
+}
+regTool("list_files","List files and folders in the project (path is optional).","{path?}",async a=>{
+  const h = await resolve(a.path||""), out = [];
+  for await (const [n,e] of h.entries()){ if(n==="node_modules"||n===".git") continue; out.push(n+(e.kind==="directory"?"/":"")); if(out.length>=200) break; }
+  return out.sort().join("\n")||"(empty)";
+},{fs:true});
+regTool("read_file","Read a text file from the project. Optional start and end line numbers.","{path, start?, end?}",async a=>{
+  const f = await (await resolve(a.path,{file:true})).getFile(); if(f.size>400000) throw new Error("File is too large to read");
+  let t = await f.text(); if(a.start||a.end){ t = t.split("\n").slice((a.start||1)-1,a.end||undefined).join("\n"); }
+  return t.length>12000 ? t.slice(0,12000)+"\n…(truncated, use start/end to read more)" : t;
+},{fs:true});
+regTool("write_file","Create or overwrite a file in the project. The person is asked to approve each write.","{path, content}",async a=>{
+  if(!S.canWrite) throw new Error("Edits are turned off in Workspace settings");
+  const c = String(a.content??""); if(!confirm("012 wants to write “"+a.path+"” ("+c.length+" characters).\nAllow?")) throw new Error("The person declined this edit");
+  const w = await (await resolve(a.path,{file:true,create:true})).createWritable(); await w.write(c); await w.close();
+  return "Wrote "+c.length+" characters to "+a.path+(idx?" (the search index is now slightly out of date)":"");
+},{fs:true});
+regTool("search_code","Search the indexed project for code related to a question or keywords.","{query}",async a=>{
+  if(!idx) throw new Error("The project is not indexed yet. Ask the person to press Index project in Workspace.");
+  const r = await searchIdx(String(a.query||""),5); return r.length ? r.map(c=>c.path+":"+c.start+"-"+c.end+"\n"+c.text.slice(0,900)).join("\n\n---\n") : "No matches";
+},{fs:true});
+regTool("run_js","Run JavaScript in a locked-down sandbox (no network, no access to the page). Use console.log to print; await and return work.","{code}",a=>sandbox("js",String(a.code||"")));
+regTool("run_python","Run Python 3 (Pyodide) in a locked-down sandbox. The first run downloads the runtime (about 10 MB).","{code}",a=>sandbox("py",String(a.code||"")));
+
+/* indexing (BM25 keywords plus optional Gemini embeddings) */
+const toks = s=>(s.replace(/([a-z])([A-Z])/g,"$1 $2").toLowerCase().match(/[a-z0-9_]{2,}/g)||[]);
+const EMB = "gemini-embedding-001", MB = "https://generativelanguage.googleapis.com/v1beta/models/";
+async function embed(texts,task){
+  const r = await fetch(MB+EMB+":batchEmbedContents",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":S.key},body:JSON.stringify({requests:texts.map(t=>({model:"models/"+EMB,content:{parts:[{text:t.slice(0,2000)}]},taskType:task}))})});
+  if(!r.ok) throw new Error("embed "+r.status);
+  return (await r.json()).embeddings.map(e=>e.values);
+}
+async function walk(h,pre,out){
+  for await (const [n,e] of h.entries()){
+    if(out.length>=1500) return;
+    if(e.kind==="directory"){ if(!SKIP.has(n)&&!n.startsWith(".")) await walk(e,pre+n+"/",out); }
+    else if(TEXTF.test(n)) out.push({h:e,path:pre+n});
+  }
+}
+async function indexProject(){
+  if(!dir) return; const st = $("idxStatus"); $("indexBtn").disabled = true; st.textContent = "Scanning files…";
+  try{
+    const files = []; await walk(dir,"",files); const ch = [];
+    for(let i=0;i<files.length;i++){
+      const f = await files[i].h.getFile(); if(f.size>200000) continue;
+      const lines = (await f.text()).split("\n");
+      for(let k=0;k<lines.length;k+=32){ const seg = lines.slice(k,k+40).join("\n"); if(seg.trim().length>=20) ch.push({path:files[i].path,start:k+1,end:Math.min(k+40,lines.length),text:seg}); }
+      if(i%25===0) st.textContent = "Reading files… "+(i+1)+"/"+files.length;
+    }
+    if(!ch.length){ st.textContent = "No readable code files found in that folder."; $("indexBtn").disabled = false; return; }
+    const df = new Map(); let tot = 0;
+    ch.forEach(c=>{ const tf = new Map(); toks(c.path+" "+c.text).forEach(w=>tf.set(w,(tf.get(w)||0)+1)); c.tf = tf; c.len = [...tf.values()].reduce((x,y)=>x+y,0); tot += c.len; tf.forEach((_,w)=>df.set(w,(df.get(w)||0)+1)); });
+    const I = {ch,df,avg:tot/ch.length,N:ch.length,vec:false}; let msg = "Indexed "+files.length+" files in "+ch.length+" chunks.";
+    if(S.key){
+      try{
+        const cap = Math.min(ch.length,600);
+        for(let i=0;i<cap;i+=50){
+          st.textContent = msg+" Building semantic search… "+Math.min(i+50,cap)+"/"+cap;
+          let v; try{ v = await embed(ch.slice(i,i+50).map(c=>c.path+"\n"+c.text),"RETRIEVAL_DOCUMENT"); }catch(e){ await new Promise(r=>setTimeout(r,3000)); v = await embed(ch.slice(i,i+50).map(c=>c.path+"\n"+c.text),"RETRIEVAL_DOCUMENT"); }
+          v.forEach((x,j)=>{ const n = Math.sqrt(x.reduce((a,b)=>a+b*b,0))||1; ch[i+j].v = x.map(y=>y/n); });
+        }
+        I.vec = true; msg += cap<ch.length ? " Semantic search covers the first "+cap+" chunks; keyword search covers all." : " Semantic search is on.";
+      }catch(e){ msg += " Semantic search wasn’t available ("+e.message+"), so it uses keyword search."; }
+    }
+    idx = I; st.textContent = msg; if(!S.ctx){ S.ctx = true; $("ctx").checked = true; save(); }
+  }catch(e){ st.textContent = "Indexing failed: "+((e&&e.message)||e); }
+  $("indexBtn").disabled = false;
+}
+async function searchIdx(q,k){
+  const I = idx; if(!I) return [];
+  const bm = c=>{ let s = 0; toks(q).forEach(w=>{ const f = c.tf.get(w); if(!f) return; const d = I.df.get(w), idf = Math.log(1+(I.N-d+.5)/(d+.5)); s += idf*f*2.4/(f+1.4*(.25+.75*c.len/I.avg)); }); return s; };
+  const b = I.ch.map(bm), bmax = Math.max(...b,1e-9); let sem = null;
+  if(I.vec){ try{ const [qv] = await embed([q],"RETRIEVAL_QUERY"), n = Math.sqrt(qv.reduce((a,x)=>a+x*x,0))||1; sem = I.ch.map(c=>c.v ? c.v.reduce((a,x,i)=>a+x*qv[i]/n,0) : 0); }catch(e){ sem = null; } }
+  const smax = sem ? Math.max(...sem,1e-9) : 1;
+  return I.ch.map((c,i)=>({c,s:sem ? .55*Math.max(sem[i],0)/smax+.45*b[i]/bmax : b[i]/bmax})).filter(x=>x.s>0.05).sort((x,y)=>y.s-x.s).slice(0,k).map(x=>x.c);
+}
+
+/* sandbox (isolated iframe with its own CSP) */
+function sandbox(kind,code,args){
+  return new Promise(res=>{
+    const f = document.createElement("iframe"); f.setAttribute("sandbox","allow-scripts"); f.style.display = "none";
+    const logs = [], py = kind==="py"; let done = false;
+    const csp = py ? "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net" : "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'";
+    const fin = msg=>{ if(done) return; done = true; clearTimeout(tm); window.removeEventListener("message",on); f.remove(); res(msg); };
+    const on = e=>{
+      if(e.source!==f.contentWindow) return; const d = e.data||{};
+      if(d.t==="ready") f.contentWindow.postMessage({code,args},"*");
+      else if(d.t==="log") logs.push(d.m);
+      else if(d.t==="done") fin((logs.join("\n")+(d.r?"\n=> "+d.r:"")+(d.err?"\nError: "+d.err:"")).trim()||"(no output)");
+    };
+    const tm = setTimeout(()=>fin((logs.join("\n")+"\nTimed out after "+(py?60:8)+" seconds").trim()),py?60000:8000);
+    window.addEventListener("message",on);
+    const run = py
+      ? 'const py=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"});py.setStdout({batched:s=>send("log",{m:s})});py.setStderr({batched:s=>send("log",{m:"stderr: "+s})});const r=await py.runPythonAsync(code);send("done",{r:r===undefined?"":String(r)});'
+      : 'const AF=Object.getPrototypeOf(async function(){}).constructor;const r=await new AF("args",code)(args);send("done",{r:r===undefined?"":fmt(r)});';
+    f.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="'+csp+'">'+(py?'<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"><\/script>':'')+
+      '<script>const send=(t,o)=>parent.postMessage(Object.assign({t},o),"*");const fmt=v=>{try{return typeof v==="string"?v:JSON.stringify(v,null,1)}catch(e){return String(v)}};'+
+      '["log","info","warn","error"].forEach(k=>console[k]=(...a)=>send("log",{m:(k==="log"||k==="info"?"":k+": ")+a.map(fmt).join(" ")}));'+
+      'onerror=m=>send("done",{err:String(m)});addEventListener("message",async e=>{const {code,args}=e.data||{};try{'+run+'}catch(err){send("done",{err:String(err&&err.message||err)})}});send("ready");<\/script>';
+    document.body.appendChild(f);
+  });
+}
+log.addEventListener("click",async e=>{
+  const b = e.target.closest(".rn"); if(!b || b.disabled) return;
+  const cb = b.closest(".cb"), lang = cb.querySelector(".ch span").textContent.toLowerCase(); b.disabled = true; b.textContent = "Running…";
+  const out = await sandbox(/^py/.test(lang)?"py":"js",cb.querySelector("code").textContent);
+  let o = cb.querySelector(".out"); if(!o){ o = document.createElement("pre"); o.className = "out"; cb.appendChild(o); }
+  o.textContent = out; b.disabled = false; b.textContent = "Run";
+});
+
+/* plugins */
+let plugins = []; try{ plugins = JSON.parse(localStorage.getItem("p012")||"[]"); }catch(e){}
+const savePl = ()=>{ try{ localStorage.setItem("p012",JSON.stringify(plugins)); }catch(e){} };
+const subst = (str,a,mode)=>String(str).replace(/\{\{(\w+)\}\}/g,(m,k)=>{ const v = String(a[k]??""); return mode==="url" ? encodeURIComponent(v) : mode==="json" ? JSON.stringify(v).slice(1,-1) : v; });
+async function runPlugin(p,a){
+  if(!p.auto && !confirm("012 wants to run your plugin “"+p.name+"” with:\n"+JSON.stringify(a).slice(0,300)+"\nAllow?")) throw new Error("The person declined to run this tool");
+  if(p.type==="js") return sandbox("js",p.cfg,a);
+  const c = JSON.parse(p.cfg), url = subst(c.url,a,"url");
+  if(!/^https?:\/\//i.test(url)) throw new Error("Plugin URL must start with http:// or https://");
+  const o = {method:c.method||"GET",headers:Object.assign({},c.headers||{})};
+  if(o.method!=="GET" && o.method!=="HEAD"){ o.body = c.body ? subst(typeof c.body==="string"?c.body:JSON.stringify(c.body),a,"json") : JSON.stringify(a); if(!Object.keys(o.headers).some(h=>/content-type/i.test(h))) o.headers["Content-Type"] = "application/json"; }
+  const ac = new AbortController(); const tm = setTimeout(()=>ac.abort(),15000);
+  try{ const r = await fetch(url,Object.assign(o,{signal:ac.signal})); return "HTTP "+r.status+"\n"+(await r.text()).slice(0,4000); } finally{ clearTimeout(tm); }
+}
+function loadPlugins(){
+  Object.keys(TOOLS).forEach(k=>{ if(TOOLS[k].plugin) delete TOOLS[k]; });
+  plugins.filter(p=>p.on!==false).forEach(p=>regTool(p.name,p.desc,"{"+p.args.join(", ")+"}",a=>runPlugin(p,a),{plugin:true}));
+}
+function renderPlugins(){
+  const L = $("plugList"); L.innerHTML = "";
+  if(!plugins.length){ const n = document.createElement("div"); n.className = "note"; n.style.textAlign = "left"; n.textContent = "No plugins yet. Add one below."; L.appendChild(n); return; }
+  plugins.forEach((p,i)=>{
+    const r = document.createElement("div"); r.className = "pl";
+    const t = document.createElement("div"); t.textContent = p.name+" ("+p.type+")"; const sm = document.createElement("small"); sm.textContent = p.desc; t.appendChild(sm);
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = p.on!==false; cb.title = "Enabled"; cb.onchange = ()=>{ p.on = cb.checked; savePl(); loadPlugins(); };
+    const d = document.createElement("button"); d.type = "button"; d.textContent = "Delete"; d.onclick = ()=>{ plugins.splice(i,1); savePl(); loadPlugins(); renderPlugins(); };
+    const box = document.createElement("div"); box.style.cssText = "display:flex;gap:8px;align-items:center"; box.append(cb,d); r.append(t,box); L.appendChild(r);
+  });
+}
+const PH = {http:'{"url":"http://localhost:8123/api/states/{{entity}}","method":"GET","headers":{"Authorization":"Bearer YOUR_TOKEN"}}',js:'// args holds the arguments. Use return to send a result back.\nreturn "Hello " + args.name;'};
+$("plType").onchange = ()=>{ $("plCfg").placeholder = PH[$("plType").value]; }; $("plCfg").placeholder = PH.http;
+$("plAdd").onclick = ()=>{
+  const name = $("plName").value.trim(), type = $("plType").value, cfg = $("plCfg").value.trim();
+  if(!/^[a-z][a-z0-9_]{1,30}$/i.test(name)){ note("Plugin names use letters, numbers and underscores (2 to 31 characters)."); return; }
+  if(TOOLS[name] && !TOOLS[name].plugin){ note("That name is already used by a built-in tool."); return; }
+  if(!cfg){ note("Add the plugin’s configuration or code first."); return; }
+  if(type==="http"){ try{ if(!JSON.parse(cfg).url) throw 0; }catch(e){ note("HTTP plugins need valid JSON with at least a url."); return; } }
+  plugins = plugins.filter(p=>p.name!==name);
+  plugins.push({name,type,cfg,desc:$("plDesc").value.trim().slice(0,200)||name,args:$("plArgs").value.split(",").map(x=>x.trim()).filter(Boolean),auto:$("plAuto").checked,on:true});
+  savePl(); loadPlugins(); renderPlugins(); ["plName","plArgs","plDesc","plCfg"].forEach(id=>$(id).value = ""); note("Plugin added. Turn on Agent mode so 012 can use it.");
+};
+$("openDir").onclick = async ()=>{
+  if(!window.showDirectoryPicker){ note("Opening folders needs Chrome or Edge on a computer."); return; }
+  try{ dir = await showDirectoryPicker({mode:"readwrite"}); idx = null; $("dirInfo").textContent = "Open: "+dir.name; $("indexBtn").disabled = false; $("idxStatus").textContent = "Press Index project so 012 can search your code, or just turn on Agent mode to let it browse files."; }catch(e){}
+};
+$("indexBtn").onclick = indexProject;
+loadPlugins(); renderPlugins();
 
 /* sidebar */
 const collapsed = new Set();
@@ -446,41 +714,81 @@ function openChat(id){
 }
 function newChat(){ if(busy) return; cur = null; hero(); renderSide(); if(innerWidth<760) document.body.classList.add("sideHide"); }
 
-/* voice */
-let voiceOn = false, rec = null, paused = false, starts = [];
-function micUI(){ $("mic").classList.toggle("on",voiceOn); $("mic").textContent = voiceOn ? "Stop voice" : "🎙 Voice"; }
-function openRec(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ voiceOn = false; micUI(); note("Voice input isn’t supported in this browser. Try Chrome, Edge or Safari."); return; }
-  rec = new SR(); rec.lang = navigator.language || "en-US"; rec.continuous = true; rec.interimResults = true;
-  rec.onresult = e=>{
-    if(paused || busy) return;
-    let t = "", fin = false;
-    for(let i=e.resultIndex;i<e.results.length;i++){ t += e.results[i][0].transcript; if(e.results[i].isFinal) fin = true; }
-    inp.value = t; if(fin && t.trim()){ paused = true; send(t); }
-  };
-  rec.onend = ()=>{
-    rec = null; if(!voiceOn) return;
-    const now = Date.now(); starts = starts.filter(x=>now-x<60000);
-    if(starts.length>=4){ stopVoice(); note("The browser keeps closing the microphone, so voice mode stopped. Opening 010 from a web address (https or localhost) instead of as a file stops this."); return; }
-    setTimeout(()=>{ if(voiceOn && !rec) openRec(); },600);
-  };
-  rec.onerror = e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed"){ stopVoice(); note("Microphone access was blocked. Allow it in your browser’s site settings."); } };
-  starts.push(Date.now()); try{ rec.start(); }catch(x){}
+/* voice: mic -> voice detection -> Gemini transcription -> reply -> speech */
+let voiceOn = false, paused = false;
+const vs = {noise:0.01,rate:44100,pre:[],seg:[],speech:false,sp:0,sil:0,total:0,stream:null,ac:null,src:null,proc:null};
+function micUI(label){ $("mic").classList.toggle("on",voiceOn); $("mic").textContent = voiceOn ? (label||"Stop voice") : "🎙 Voice"; }
+async function startVoice(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ note("This page can’t use the microphone here. Voice needs https, localhost, or a file opened in Chrome or Edge."); return; }
+  try{ vs.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}}); }
+  catch(e){ note("Microphone access was blocked. Allow it in your browser’s site settings, then press Voice again."); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; vs.ac = new AC(); if(vs.ac.state==="suspended") await vs.ac.resume();
+  vs.rate = vs.ac.sampleRate; vs.src = vs.ac.createMediaStreamSource(vs.stream); vs.proc = vs.ac.createScriptProcessor(4096,1,1);
+  vs.proc.onaudioprocess = e=>vad(new Float32Array(e.inputBuffer.getChannelData(0)));
+  vs.src.connect(vs.proc); vs.proc.connect(vs.ac.destination);
+  voiceOn = true; startListen(); note("Voice mode is on. Just start talking, and tap the button to stop.");
 }
-function startListen(){ if(!voiceOn) return; paused = false; inp.value = ""; if(!rec) openRec(); }
 function stopVoice(){
   voiceOn = false; paused = false;
-  if(rec){ rec.onend = null; try{ rec.abort(); }catch(x){} rec = null; }
-  if(window.speechSynthesis) speechSynthesis.cancel(); micUI();
+  try{ vs.proc && vs.proc.disconnect(); vs.src && vs.src.disconnect(); vs.stream && vs.stream.getTracks().forEach(t=>t.stop()); vs.ac && vs.ac.close(); }catch(e){}
+  vs.proc = vs.src = vs.stream = vs.ac = null; if(window.speechSynthesis) speechSynthesis.cancel(); micUI();
+}
+function startListen(){ if(!voiceOn) return; Object.assign(vs,{pre:[],seg:[],speech:false,sp:0,sil:0,total:0}); paused = false; micUI("Listening… (tap to stop)"); }
+function vad(buf){
+  if(!voiceOn || paused || busy) return;
+  let sum = 0; for(let i=0;i<buf.length;i++) sum += buf[i]*buf[i];
+  const rms = Math.sqrt(sum/buf.length), ms = buf.length/vs.rate*1000, th = Math.max(0.015,vs.noise*3);
+  if(!vs.speech){
+    vs.noise = vs.noise*0.95+rms*0.05; vs.pre.push(buf); if(vs.pre.length>6) vs.pre.shift();
+    if(rms>th){ vs.sp += ms; if(vs.sp>=120){ vs.speech = true; vs.seg = [...vs.pre]; vs.sil = 0; vs.total = 0; micUI("Hearing you…"); } } else vs.sp = 0;
+  }else{
+    vs.seg.push(buf); vs.total += ms; if(rms>th) vs.sil = 0; else vs.sil += ms;
+    if(vs.sil>=1100 || vs.total>30000){
+      const seg = vs.seg, long = vs.total>1500; vs.speech = false; vs.seg = []; vs.pre = []; vs.sp = 0;
+      if(!long){ startListen(); return; }
+      paused = true; micUI("Transcribing…"); finishSeg(seg);
+    }
+  }
+}
+function wavB64(pcm,rate){
+  const b = new ArrayBuffer(44+pcm.length*2), v = new DataView(b), w = (o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+pcm.length*2,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,pcm.length*2,true);
+  new Int16Array(b,44).set(pcm); const u = new Uint8Array(b); let s = ""; for(let i=0;i<u.length;i+=8192) s += String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s);
+}
+async function transcribe(b64){
+  const model = /gemma/i.test(S.model) ? "gemini-3.5-flash-lite" : S.model;
+  const r = await (await api(model,"generateContent",{contents:[{role:"user",parts:[{text:"Transcribe this audio exactly as spoken. Reply with only the transcript. If there is no clear speech, reply with nothing."},{inlineData:{mimeType:"audio/wav",data:b64}}]}],generationConfig:{maxOutputTokens:600}})).json();
+  const parts = (r.candidates&&r.candidates[0]&&r.candidates[0].content&&r.candidates[0].content.parts)||[];
+  return parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join("").trim();
+}
+async function finishSeg(seg){
+  try{
+    const n = seg.reduce((a,b)=>a+b.length,0), all = new Float32Array(n); let o = 0; seg.forEach(b=>{ all.set(b,o); o += b.length; });
+    const ratio = vs.rate/16000, m = Math.floor(n/ratio), pcm = new Int16Array(m);
+    for(let i=0;i<m;i++){ let s = 0, c = 0; for(let j=Math.floor(i*ratio);j<Math.floor((i+1)*ratio)&&j<n;j++){ s += all[j]; c++; } pcm[i] = Math.max(-1,Math.min(1,s/(c||1)))*32767; }
+    ctl = new AbortController();
+    const text = await transcribe(wavB64(pcm,16000));
+    if(text){ inp.value = text; await send(text); } else { note("Didn’t catch that. Keep talking when you’re ready."); startListen(); }
+  }catch(e){ note("Couldn’t transcribe that: "+((e&&e.message)||e)); startListen(); }
+}
+function pickVoice(){
+  const v = window.speechSynthesis ? speechSynthesis.getVoices() : [], lg = (navigator.language||"en-US");
+  return v.find(x=>x.name===S.voice) || v.find(x=>x.lang===lg&&x.localService) || v.find(x=>x.lang.startsWith(lg.slice(0,2))) || null;
 }
 function speak(text){
   const syn = window.speechSynthesis; if(!syn){ startListen(); return; }
-  const plain = text.replace(/```[\s\S]*?```/g," (code omitted) ").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/https?:\/\/\S+/g,"link").replace(/[*_`#>|~]/g,"").replace(/\s+/g," ").trim();
+  const plain = text.replace(/\[\[[^\]]*\]\]/g,"").replace(/```[\s\S]*?```/g," (code omitted) ").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/https?:\/\/\S+/g,"link").replace(/[*_`#>|~]/g,"").replace(/\s+/g," ").trim();
+  if(!plain){ startListen(); return; }
   const parts = plain.match(/[^.!?\n]+[.!?]*\s*/g) || [plain], chunks = []; let acc = "";
-  parts.forEach(p=>{ if((acc+p).length>200){ if(acc) chunks.push(acc); acc = p; } else acc += p; }); if(acc) chunks.push(acc);
-  syn.cancel();
-  chunks.forEach((c,i)=>{ const u = new SpeechSynthesisUtterance(c); u.lang = navigator.language || "en-US"; if(i===chunks.length-1) u.onend = ()=>startListen(); syn.speak(u); });
+  parts.forEach(p=>{ if((acc+p).length>180){ if(acc) chunks.push(acc); acc = p; } else acc += p; }); if(acc) chunks.push(acc);
+  syn.cancel(); micUI("Speaking… (tap to stop)");
+  let fin = false; const done = ()=>{ if(fin) return; fin = true; clearTimeout(guard); startListen(); };
+  const guard = setTimeout(done,Math.min(180000,plain.length*95+4000)), v = pickVoice();
+  chunks.forEach((c,i)=>{ const u = new SpeechSynthesisUtterance(c); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = navigator.language||"en-US"; if(i===chunks.length-1){ u.onend = done; u.onerror = done; } syn.speak(u); });
+}
+function fillVoices(){
+  if(!window.speechSynthesis) return; const sel = $("voiceSel"), v = speechSynthesis.getVoices();
+  sel.innerHTML = '<option value="">Voice: automatic</option>'; v.forEach(x=>{ const o = document.createElement("option"); o.value = x.name; o.textContent = x.name+" ("+x.lang+")"; sel.appendChild(o); }); sel.value = S.voice||"";
 }
 
 /* learning */
@@ -503,13 +811,13 @@ async function learn(prompt,topic,source,okMsg,useWeb){
 }
 $("exploreBtn").onclick = async ()=>{
   const t = $("topic").value.trim(); if(!t) return;
-  await learn("You are 010, building long-term knowledge. "+(S.web?"Research the topic below using web search and your own knowledge. ":"Study the topic below from your own knowledge and flag anything that may have changed recently. ")+"Reply with ONLY JSON: {\"notes\":[\"...\"]} containing 5 to 8 distinct, accurate, self-contained notes (1 to 2 sentences each) covering the essentials, key terms, recent developments, and misconceptions. Topic: "+t,t.slice(0,80),S.web?"researched":"explored","Learned N notes about this topic.",true);
+  await learn("You are 012, building long-term knowledge. "+(S.web?"Research the topic below using web search and your own knowledge. ":"Study the topic below from your own knowledge and flag anything that may have changed recently. ")+"Reply with ONLY JSON: {\"notes\":[\"...\"]} containing 5 to 8 distinct, accurate, self-contained notes (1 to 2 sentences each) covering the essentials, key terms, recent developments, and misconceptions. Topic: "+t,t.slice(0,80),S.web?"researched":"explored","Learned N notes about this topic.",true);
   $("topic").value = "";
 };
 $("teachBtn").onclick = async ()=>{
   const t = $("teach").value.trim(); if(!t) return;
   if(t.length<=1500){ addMem(t,"taught","taught"); $("memStatus").textContent = "Learned it."; $("teach").value = ""; return; }
-  await learn("You are 010, learning from material the person gave you. Extract the most important, accurate facts as ONLY JSON: {\"notes\":[\"...\"]} with up to 8 self-contained notes (1 to 2 sentences each). Material:\n\n"+t.slice(0,60000),"taught","taught","Learned N notes from that material.",false);
+  await learn("You are 012, learning from material the person gave you. Extract the most important, accurate facts as ONLY JSON: {\"notes\":[\"...\"]} with up to 8 self-contained notes (1 to 2 sentences each). Material:\n\n"+t.slice(0,60000),"taught","taught","Learned N notes from that material.",false);
   $("teach").value = "";
 };
 
@@ -521,12 +829,12 @@ $("sideBtn").onclick = ()=>document.body.classList.toggle("sideHide");
 $("newChat").onclick = newChat;
 $("newFolder").onclick = ()=>{ const n = prompt("Folder name"), f = n && n.trim().slice(0,30); if(f && !folders.includes(f)){ folders.push(f); save(); renderSide(); } };
 $("q").oninput = renderSide;
-$("mic").onclick = ()=>{ if(voiceOn) stopVoice(); else { voiceOn = true; micUI(); if(location.protocol==="file:") note("Tip: browsers ask for the microphone more often when a page is opened as a file. Opening 010 from https or localhost means you’re asked only once."); startListen(); } };
+$("mic").onclick = ()=>{ if(voiceOn) stopVoice(); else startVoice(); };
 $("memBtn").onclick = ()=>{ $("panel").hidden = !$("panel").hidden; };
 $("setBtn").onclick = ()=>{ $("setPanel").hidden = !$("setPanel").hidden; };
 $("saveSet").onclick = ()=>{
   S.key = $("key").value.trim(); S.model = $("model").value.trim() || "gemini-3.8-flash"; S.web = $("web").checked; S.think = $("think").checked; S.effort = $("effort").value;
-  S.name = $("pname").value.trim().slice(0,40); S.about = $("pabout").value.trim().slice(0,500); noGround = false;
+  S.voice = $("voiceSel").value; S.name = $("pname").value.trim().slice(0,40); S.about = $("pabout").value.trim().slice(0,500); noGround = false;
   save(); $("setPanel").hidden = true; if(!cur) hero();
 };
 const look = ()=>{ S.theme = $("theme").value; S.accent = $("accent").value; S.font = $("font").value; S.anim = $("anim").checked; applyLook(); save(); };
@@ -538,6 +846,11 @@ $("theme").value = S.theme; $("accent").value = S.accent; $("font").value = S.fo
 applyLook();
 if(!S.key) $("setPanel").hidden = false;
 if(innerWidth<760) document.body.classList.add("sideHide");
+$("agent").checked = S.agent; $("ctx").checked = S.ctx; $("canWrite").checked = S.canWrite;
+$("agent").onchange = ()=>{ S.agent = $("agent").checked; save(); note(S.agent ? "Agent mode on: 012 can plan, use tools, and check its own work." : "Agent mode off."); };
+$("ctx").onchange = ()=>{ S.ctx = $("ctx").checked; save(); }; $("canWrite").onchange = ()=>{ S.canWrite = $("canWrite").checked; save(); };
+$("wsBtn").onclick = ()=>{ $("wsPanel").hidden = !$("wsPanel").hidden; };
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = fillVoices; fillVoices(); }
 renderMem(); renderSide(); hero();
 </script>
 </body>
