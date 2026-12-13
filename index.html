@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>014</title>
+<title>015</title>
 <style>
 :root{--bg:#f7f7f5;--surface:#fff;--text:#16181d;--muted:#6b7280;--line:#e4e4e0;--accent:#5b4bff;--accent-text:#fff;--user:color-mix(in srgb,var(--accent) 16%,var(--surface));--code:#f0f0ec;color-scheme:light}
 @media (prefers-color-scheme:dark){:root[data-theme="system"]{--bg:#0e0f13;--surface:#16181f;--text:#eceef3;--muted:#8d93a1;--line:#272a34;--code:#1d2029;color-scheme:dark}}
@@ -177,8 +177,8 @@ body.sideHide #side{display:none}
 <div id="col">
 <header>
   <button id="sideBtn" type="button" aria-label="Toggle sidebar">☰</button>
-  <div class="logo">014<span class="orbs"><span class="orbit" style="--a:0deg;--p:2.6s;--ph:0s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:60deg;--p:3.5s;--ph:-1.1s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:120deg;--p:4.4s;--ph:-2.3s"><span class="ox"><span class="oy"><i></i></span></span></span></span></div>
-  <div><h1>014</h1><span class="sub">General-purpose AI assistant</span></div>
+  <div class="logo">015<span class="orbs"><span class="orbit" style="--a:0deg;--p:2.6s;--ph:0s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:60deg;--p:3.5s;--ph:-1.1s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:120deg;--p:4.4s;--ph:-2.3s"><span class="ox"><span class="oy"><i></i></span></span></span></span></div>
+  <div><h1>015</h1><span class="sub">General-purpose AI assistant</span></div>
   <button id="memBtn" type="button">Memory <span id="memCount">0</span></button>
   <button id="wsBtn" type="button">Workspace</button>
   <button id="setBtn" type="button">Settings</button>
@@ -186,6 +186,7 @@ body.sideHide #side{display:none}
 <section class="panel" id="setPanel" hidden>
   <h3>Settings</h3>
   <div class="row"><input id="key" type="password" placeholder="Free Gemini API key (AIza…)" aria-label="API key" autocomplete="off"></div>
+  <div class="row"><input id="tkey" type="password" placeholder="Tavily search key (optional, free at tavily.com)" aria-label="Tavily key" autocomplete="off"></div>
   <div class="row">
     <input id="model" type="text" list="models" aria-label="Model" placeholder="Model" style="max-width:210px"><datalist id="models"><option value="gemini-3.8-flash"><option value="gemini-3.6-flash"><option value="gemini-3.5-flash-lite"><option value="gemini-3.1-flash-lite"><option value="gemma-4-31b-it"></datalist>
     <label><input id="web" type="checkbox"> Web search</label>
@@ -202,47 +203,47 @@ body.sideHide #side{display:none}
   <div class="row" id="themeGrid" style="gap:8px"></div>
   <div class="row"><input id="pname" type="text" placeholder="Your name"></div>
   <div class="row"><select id="voiceSel" aria-label="Voice"><option value="">Voice: automatic</option></select></div>
-  <div class="row"><textarea id="pabout" placeholder="About you and how 014 should respond (e.g. I’m a student, keep it simple)" style="width:100%"></textarea></div>
+  <div class="row"><textarea id="pabout" placeholder="About you and how 015 should respond (e.g. I’m a student, keep it simple)" style="width:100%"></textarea></div>
   <div class="row"><button id="saveSet" type="button">Save</button></div>
-  <div class="note">Get a free key: sign in at aistudio.google.com and click Get API key. It is stored only in this browser and sent only to Google. The free tier has daily limits, and Google may use free-tier prompts to improve its products.</div>
+  <div class="note">For the most reliable live web search and image search, add a free Tavily key (tavily.com, about 1,000 searches a month). Without it, 015 uses Google Search through Gemini when your key allows it, then free fallback sources. Get a free Gemini key: sign in at aistudio.google.com and click Get API key. It is stored only in this browser and sent only to Google. The free tier has daily limits, and Google may use free-tier prompts to improve its products.</div>
 </section>
 <section class="panel" id="wsPanel" hidden>
   <h3>Workspace</h3>
   <div class="row"><button id="openDir" type="button">Open folder…</button><button id="indexBtn" type="button" disabled>Index project</button><span id="dirInfo" class="note" style="padding:0;align-self:center">No folder open</span></div>
   <div class="row"><label><input id="ctx" type="checkbox"> Use project context in answers</label><label><input id="canWrite" type="checkbox"> Allow edits (asks before every write)</label></div>
-  <div class="note" id="idxStatus">Open a project folder, then index it so 014 can search your code. Agent mode (next to the Send button) lets 014 read files, make edits, run code, and use your plugins step by step.</div>
+  <div class="note" id="idxStatus">Open a project folder, then index it so 015 can search your code. Agent mode (next to the Send button) lets 015 read files, make edits, run code, and use your plugins step by step.</div>
   <h3 style="margin-top:14px">Plugins (custom tools)</h3>
   <div id="plugList"></div>
   <div class="row"><input id="plName" type="text" placeholder="Tool name, e.g. light_switch"><input id="plArgs" type="text" placeholder="Arguments, e.g. room, state"><select id="plType" aria-label="Plugin type"><option value="http">HTTP request</option><option value="js">JavaScript</option></select></div>
-  <div class="row"><input id="plDesc" type="text" placeholder="What does it do? (014 reads this to decide when to use it)" style="width:100%"></div>
+  <div class="row"><input id="plDesc" type="text" placeholder="What does it do? (015 reads this to decide when to use it)" style="width:100%"></div>
   <div class="row"><textarea id="plCfg" style="width:100%" aria-label="Plugin config"></textarea></div>
   <div class="row"><label><input id="plAuto" type="checkbox"> Run without asking</label><button id="plAdd" type="button">Add plugin</button></div>
   <div class="note">HTTP plugins call a URL from your browser, so the device or server must allow it (CORS), and an https page can only reach http://localhost or https addresses. JavaScript plugins run in the sandbox with no network. Developers can also call registerTool({name, description, params, run}) in the console.</div>
 </section>
 <section class="panel" id="panel" hidden>
-  <h3>What 014 has learned</h3>
+  <h3>What 015 has learned</h3>
   <div id="memList"></div>
-  <div class="row"><input id="topic" type="text" placeholder="Explore a topic: 014 researches it and takes notes…" aria-label="Topic to explore"><button id="exploreBtn" type="button">Explore</button></div>
-  <div class="row"><textarea id="teach" placeholder="Or teach 014 something: paste notes, facts, or an article…" aria-label="Teach 014" style="width:100%"></textarea><button id="teachBtn" type="button">Teach</button></div>
+  <div class="row"><input id="topic" type="text" placeholder="Explore a topic: 015 researches it and takes notes…" aria-label="Topic to explore"><button id="exploreBtn" type="button">Explore</button></div>
+  <div class="row"><textarea id="teach" placeholder="Or teach 015 something: paste notes, facts, or an article…" aria-label="Teach 015" style="width:100%"></textarea><button id="teachBtn" type="button">Teach</button></div>
   <div class="note" id="memStatus"></div>
 </section>
 <main id="main"><div class="wrap" id="log"></div></main>
 <div class="bar">
-  <textarea id="inp" rows="1" placeholder="Ask 014 anything…" aria-label="Message"></textarea>
+  <textarea id="inp" rows="1" placeholder="Ask 015 anything…" aria-label="Message"></textarea>
   <label class="agent"><input id="agent" type="checkbox"> Agent</label>
   <button id="mic" type="button" aria-label="Voice mode">🎙 Voice</button>
   <button id="send" type="button">Send</button>
 </div>
-<div class="note" id="note">014 can make mistakes. Check important facts.</div>
+<div class="note" id="note">015 can make mistakes. Check important facts.</div>
 </div></div>
 <div id="menu" hidden></div>
 <script>const $ = id => document.getElementById(id);
 const ORBS = '<span class="orbit" style="--a:0deg;--p:2.6s;--ph:0s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:60deg;--p:3.5s;--ph:-1.1s"><span class="ox"><span class="oy"><i></i></span></span></span><span class="orbit" style="--a:120deg;--p:4.4s;--ph:-2.3s"><span class="ox"><span class="oy"><i></i></span></span></span>';
 const log = $("log"), inp = $("inp"), sendBtn = $("send"), main = $("main");
 const note = t => { $("note").textContent = t; };
-const SYSTEM = "You are 014, a general-purpose AI assistant built to be as useful as possible. Principles: be accurate and say so when you are unsure; answer directly first, then add detail only if it helps; think step by step on hard problems and check your work; match the person’s tone and expertise; be concise by default and thorough when asked; give concrete examples, code, or steps instead of vague advice; ask one short clarifying question only when the request is truly ambiguous; be honest, kind, and never invent facts or sources. Format with Markdown when it helps: tables for comparisons, fenced code blocks with a language for code, short lists. You have a persistent long-term memory (shown below when it exists). To save a durable fact, preference, or lesson, end your reply with a line like [[remember: the fact | short topic]]. To delete a wrong or outdated memory, end with [[forget: id]] using its bracketed id. Use these sparingly, never mention them to the person, and skip trivia and sensitive details unless asked. Never recite memory unprompted. For anything recent, time-sensitive, or uncertain, use web search or the web results you are given, and base the answer on them. To show a real photo, put [[image: short search query]] alone on its own line; it is looked up on Wikimedia Commons, so use specific, well-known subjects. To create an original illustration, put [[draw: detailed description]] alone on its own line. For diagrams, charts, or simple graphics, write a complete ```svg code block. Never write image URLs or Markdown image syntax, because they would be broken.";
+const SYSTEM = "You are 015, a general-purpose AI assistant built to be as useful as possible. Principles: be accurate and say so when you are unsure; answer directly first, then add detail only if it helps; think step by step on hard problems and check your work; match the person’s tone and expertise; be concise by default and thorough when asked; give concrete examples, code, or steps instead of vague advice; ask one short clarifying question only when the request is truly ambiguous; be honest, kind, and never invent facts or sources. Format with Markdown when it helps: tables for comparisons, fenced code blocks with a language for code, short lists. You have a persistent long-term memory (shown below when it exists). To save a durable fact, preference, or lesson, end your reply with a line like [[remember: the fact | short topic]]. To delete a wrong or outdated memory, end with [[forget: id]] using its bracketed id. Use these sparingly, never mention them to the person, and skip trivia and sensitive details unless asked. Never recite memory unprompted. For anything recent, time-sensitive, or uncertain, use web search or the web results you are given, and base the answer on them. To show a real photo, put [[image: short search query]] alone on its own line; it is looked up on Wikimedia Commons, so use specific, well-known subjects. To create an original illustration, put [[draw: detailed description]] alone on its own line. For diagrams, charts, or simple graphics, write a complete ```svg code block. Never write image URLs or Markdown image syntax, because they would be broken.";
 const SUGGEST = ["What’s in the news today?","Compare Python and JavaScript in a table","Plan a 3-day trip to Tokyo","Help me debug some code"];
-let S = {key:"",model:"gemini-3.8-flash",web:true,think:true,effort:"",theme:"system",accent:"#5b4bff",font:"16",anim:true,name:"",about:"",agent:false,ctx:true,canWrite:true,voice:""};
+let S = {key:"",model:"gemini-3.8-flash",web:true,think:true,effort:"",theme:"system",accent:"#5b4bff",font:"16",anim:true,name:"",about:"",tavily:"",agent:false,ctx:true,canWrite:true,voice:""};
 let mem = [], chats = [], folders = [], cur = null, busy = false, ctl = null, noGround = false;
 try{ Object.assign(S, JSON.parse(localStorage.getItem("g008")||"{}")); mem = JSON.parse(localStorage.getItem("m004")||"[]"); chats = JSON.parse(localStorage.getItem("c009")||"[]"); folders = JSON.parse(localStorage.getItem("f009")||"[]"); }catch(e){}
 if(S.accentCustom===undefined) S.accentCustom = S.accent!=="#5b4bff";
@@ -319,7 +320,7 @@ function add(role, text){
 function hero(){
   log.innerHTML = "";
   const h = document.createElement("div"); h.className = "hero";
-  h.innerHTML = '<div class="logo">014<span class="orbs">'+ORBS+'</span></div><h2>Hi'+(S.name?" "+esc(S.name):"")+', I’m 014.</h2><p>A general-purpose AI assistant with web search, memory, voice, and thinking modes.</p>';
+  h.innerHTML = '<div class="logo">015<span class="orbs">'+ORBS+'</span></div><h2>Hi'+(S.name?" "+esc(S.name):"")+', I’m 015.</h2><p>A general-purpose AI assistant with web search, memory, voice, and thinking modes.</p>';
   const c = document.createElement("div"); c.className = "chips";
   SUGGEST.forEach(t=>{ const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = ()=>send(t); c.appendChild(b); });
   h.appendChild(c); log.appendChild(h);
@@ -342,7 +343,7 @@ function stopThink(){ clearInterval(thinkTimer); document.querySelector("header 
 function renderMem(){
   $("memCount").textContent = mem.length;
   const L = $("memList"); L.innerHTML = "";
-  if(!mem.length){ const p = document.createElement("div"); p.className = "note"; p.textContent = "Nothing yet. 014 saves what matters as you chat, or you can have it explore a topic below."; L.appendChild(p); return; }
+  if(!mem.length){ const p = document.createElement("div"); p.className = "note"; p.textContent = "Nothing yet. 015 saves what matters as you chat, or you can have it explore a topic below."; L.appendChild(p); return; }
   mem.slice(0,60).forEach(m=>{
     const r = document.createElement("div"); r.className = "mem";
     const t = document.createElement("div"); t.textContent = m.text.length>220 ? m.text.slice(0,220)+"…" : m.text;
@@ -413,7 +414,7 @@ async function streamRetry(model,body,onText,onThink){
   catch(e){
     if(e.status!==400 || !/thinking|thought/i.test(e.raw||"")) throw e;
     const b2 = {...body, generationConfig:{...body.generationConfig}}; delete b2.generationConfig.thinkingConfig;
-    note("This model didn’t accept the thinking setting, so 014 adjusted automatically.");
+    note("This model didn’t accept the thinking setting, so 015 adjusted automatically.");
     return await stream(model,b2,onText,onThink);
   }
 }
@@ -434,6 +435,64 @@ async function wiki(q){
   const j = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrsearch="+encodeURIComponent(q)+"&prop=extracts|info&exintro=1&explaintext=1&exlimit=max&inprop=url")).json();
   return Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).map(p=>({title:p.title,url:p.fullurl,text:(p.extract||"").slice(0,900)}));
 }
+/* web search pipeline */
+const fetchT = (u,ms,o)=>{ const c = new AbortController(), t = setTimeout(()=>c.abort(),ms); return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t)); };
+const TIMELY = /\b(news|latest|today|yesterday|tonight|this week|breaking|score|scores|results?|price|stock|weather|election|update|current|now|2026|2027)\b/i;
+function shouldSearch(t){
+  const w = t.trim().split(/\s+/).length;
+  if(w<3 && !/\?/.test(t)) return false;
+  if(/^(hi|hello|hey|thanks|thank you|ok|okay|yes|no|cool|great|lol)\b/i.test(t) && w<5) return false;
+  if(/^```/.test(t.trim())) return false;
+  return true;
+}
+function searchQuery(text){
+  let q = text.replace(/^\s*(please\s+)?(can you\s+|could you\s+)?(search( the web)?( for)?|look up|google|find( out)?|tell me about)\s+/i,"").replace(/\s+/g," ").trim();
+  const us = cur ? cur.messages.filter(m=>m.role==="user") : [];
+  if(q.split(" ").length<6 && us.length>1) q = us[us.length-2].content.slice(0,120)+" "+q;
+  return q.slice(0,240);
+}
+async function tavilyCall(body){
+  const r = await fetchT("https://api.tavily.com/search",15000,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+S.tavily},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error("Tavily "+r.status+(r.status===401?" (check the key)":""));
+  return r.json();
+}
+async function tavilySearch(q){
+  const r = await tavilyCall({query:q,max_results:6,search_depth:"basic",topic:TIMELY.test(q)?"news":"general"});
+  return (r.results||[]).map(x=>({title:x.title||x.url,url:x.url,text:(x.content||"").slice(0,700)}));
+}
+async function ddgSearch(q){
+  const u = "https://html.duckduckgo.com/html/?q="+encodeURIComponent(q);
+  for(const px of ["https://api.allorigins.win/raw?url=","https://api.codetabs.com/v1/proxy?quest="]){
+    try{
+      const html = await (await fetchT(px+encodeURIComponent(u),9000)).text();
+      const d = new DOMParser().parseFromString(html,"text/html");
+      const out = [...d.querySelectorAll(".result")].slice(0,6).map(el=>{
+        const a = el.querySelector(".result__a"), sn = el.querySelector(".result__snippet"); let h = (a&&a.getAttribute("href"))||"";
+        const m = h.match(/uddg=([^&]+)/); if(m) h = decodeURIComponent(m[1]); if(h.startsWith("//")) h = "https:"+h;
+        return a && /^https?:\/\//.test(h) ? {title:a.textContent.trim(),url:h,text:sn?sn.textContent.trim():""} : null;
+      }).filter(Boolean);
+      if(out.length) return out;
+    }catch(e){}
+  }
+  return [];
+}
+async function newsSearch(q){
+  const j = await (await fetchT("https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=6&sort=datedesc&query="+encodeURIComponent(q),9000)).json();
+  return (j.articles||[]).map(a=>({title:a.title,url:a.url,text:(a.domain||"")+(a.seendate?" · "+a.seendate.slice(0,8):"")})).filter(a=>/^https?:\/\//.test(a.url));
+}
+async function webSearch(text){
+  const q = searchQuery(text); let hits = [], via = "";
+  if(S.tavily){ try{ hits = await tavilySearch(q); if(hits.length) via = "Tavily"; }catch(e){ note("Tavily search failed ("+((e&&e.message)||e)+"). Trying free sources…"); } }
+  if(!hits.length){
+    const names = ["DuckDuckGo","news","Wikipedia"];
+    const r = await Promise.all([ddgSearch(q).catch(()=>[]),TIMELY.test(q)?newsSearch(q).catch(()=>[]):[],wiki(q).catch(()=>[])]);
+    const seen = new Set(); r.forEach((arr,i)=>arr.forEach(h=>{ if(!seen.has(h.url)){ seen.add(h.url); hits.push(h); } }));
+    via = names.filter((n,i)=>r[i].length).join(", ");
+    hits = hits.slice(0,7);
+  }
+  return {hits,via};
+}
+
 function parseTools(raw){
   const out = [], re = /<tool name="([\w.-]+)">([\s\S]*?)<\/tool>/g; let m;
   while((m=re.exec(raw))){ let a = {}; try{ a = JSON.parse(m[2].trim()||"{}"); }catch(e){ a = {__error:"Arguments must be valid JSON"}; } out.push({name:m[1],args:a}); }
@@ -468,28 +527,29 @@ async function send(text){
   const bubble = add("bot",""); startThink(bubble);
   bubble.addEventListener("toggle",e=>{ if(!e.target.classList.contains("steps")) thOpen = e.target.open; },true);
   ctl = new AbortController(); thought = ""; thOpen = false; gotText = false; trace = [];
-  let hits = [], ctxBlock = "", shown = "", chunks = []; const extra = [], agent = S.agent;
+  let hits = [], via = "", searched = false, ctxBlock = "", shown = "", chunks = []; const extra = [], agent = S.agent;
   const mkBody = () => {
     let sys = SYSTEM+"\nToday’s date: "+new Date().toDateString()+profile()+memBlock()+ctxBlock;
-    if(hits.length) sys += "\n\n--- Web results from Wikipedia (use them when relevant and mention the source) ---\n"+hits.map(h=>"• "+h.title+": "+h.text).join("\n");
+    if(hits.length) sys += "\n\n--- Live web search results (via "+via+"). Use them, name the sources, and prefer them over memory for recent or specific facts. If they only partly answer, say what they show and what is missing. ---\n"+hits.map(h=>"• "+h.title+" ("+h.url+"): "+h.text).join("\n");
+    else if(searched) sys += "\n\n--- Web search returned nothing useful. Say so briefly, then answer from your own knowledge with a caveat. ---";
     if(agent) sys += agentDoc();
     const turn = m=>({role:m.role==="assistant"||m.role==="model"?"model":"user",parts:[{text:m.content}]});
     const b = {systemInstruction:{parts:[{text:sys}]},contents:[...cur.messages.map(turn),...extra.map(turn)],generationConfig:genConfig()};
-    if(S.web && !noGround) b.tools = [{google_search:{}}];
+    if(S.web && !noGround && !S.tavily) b.tools = [{google_search:{}}];
     return b;
   };
   const onT = t=>{ gotText = true; paint(bubble,shown+(shown?"\n\n":"")+clean(t,true)); main.scrollTop = main.scrollHeight; };
   const onTh = d=>{ thought += d; if(!gotText && tl && tl.isConnected){ hold = Date.now()+2500; tl.textContent = "Thinking: …"+thought.slice(-70).replace(/\s+/g," "); } };
   try{
     if(idx && S.ctx){ try{ const r = await searchIdx(text,4); if(r.length) ctxBlock = "\n\n--- Relevant project code (path:lines) ---\n"+r.map(c=>"// "+c.path+":"+c.start+"-"+c.end+"\n"+c.text.slice(0,1500)).join("\n\n")+"\n--- End project code ---"; }catch(e){} }
-    if(S.web && noGround) hits = await wiki(text).catch(()=>[]);
+    if(S.web && (noGround || S.tavily) && shouldSearch(text)){ label("Searching the web…",5000); const r = await webSearch(text); hits = r.hits; via = r.via; searched = true; }
     for(let step=0; step<(agent?12:1); step++){
       let res;
       try{ res = await streamRetry(S.model,mkBody(),onT,onTh); }
       catch(e){
         if(step===0 && S.web && !noGround && [400,403,404,429].includes(e.status) && /ground|search/i.test(e.raw||"")){
-          noGround = true; note("Google Search isn’t available for this key or model, so 014 is using Wikipedia lookups instead.");
-          hits = await wiki(text).catch(()=>[]); res = await streamRetry(S.model,mkBody(),onT,onTh);
+          noGround = true; note("Google Search isn’t available for this key or model, so 015 is searching the web another way instead.");
+          { const r = await webSearch(text); hits = r.hits; via = r.via; searched = true; } res = await streamRetry(S.model,mkBody(),onT,onTh);
         }else throw e;
       }
       chunks.push(...res.chunks);
@@ -506,7 +566,7 @@ async function send(text){
     const final = shown || "(No reply)";
     paint(bubble,final);
     const src = [...sourcesOf(chunks),...hits.map(h=>({url:h.url,title:h.title}))].slice(0,6);
-    if(src.length){ const d = document.createElement("div"); d.className = "src"; d.append("Sources: "); src.forEach(x=>{ const a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = (x.title||"Source").slice(0,40); d.appendChild(a); }); bubble.appendChild(d); }
+    if(src.length){ const d = document.createElement("div"); d.className = "src"; d.append((via?"Searched via "+via+". ":"")+"Sources: "); src.forEach(x=>{ const a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = (x.title||"Source").slice(0,40); d.appendChild(a); }); bubble.appendChild(d); }
     cur.messages.push({role:"assistant",content:final}); cur.ts = Date.now(); save(); renderSide();
     stopThink(); busy = false; sendBtn.disabled = false; main.scrollTop = main.scrollHeight;
     if(voiceOn) speak(final); else inp.focus();
@@ -525,11 +585,11 @@ async function send(text){
 const imgCache = new Map();
 function figFill(f){
   const c = imgCache.get(f.dataset.k+":"+f.dataset.q); if(!c) return;
-  const q = f.dataset.q;
+  const q = f.dataset.q, a = (u,im,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+im+"</a>";
   if(c.state==="loading"){ f.innerHTML = '<div class="fph">'+(f.dataset.k==="draw"?"Drawing… this can take up to a minute":"Finding images…")+"</div>"; }
   else if(c.state==="fail"){ f.innerHTML = '<div class="fph">'+esc(c.msg)+"</div>"; }
-  else if(f.dataset.k==="draw"){ f.innerHTML = '<a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(c.url)+'" alt="'+esc(q)+'"></a><figcaption>Generated image: '+esc(q.slice(0,80))+"</figcaption>"; }
-  else{ f.innerHTML = '<div class="imgs">'+c.items.map(i=>'<a href="'+esc(i.page)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(i.src)+'" alt="'+esc(i.title)+'" loading="lazy"></a>').join("")+'</div><figcaption>'+esc(c.items[0].title.slice(0,80))+' · <a href="'+esc(c.items[0].page)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption>'; }
+  else if(f.dataset.k==="draw" || c.gen){ f.innerHTML = a(c.url,'<img referrerpolicy="no-referrer" src="'+esc(c.url)+'" alt="'+esc(q)+'">')+"<figcaption>"+(c.gen?"No real photo found, so this image was generated: ":"Generated image: ")+esc(q.slice(0,80))+"</figcaption>"; }
+  else{ f.innerHTML = '<div class="imgs">'+c.items.map(i=>a(i.page,'<img referrerpolicy="no-referrer" src="'+esc(i.src)+'" alt="'+esc(i.title)+'" loading="lazy">')).join("")+"</div><figcaption>"+esc(c.items[0].title.slice(0,80))+" · "+a(c.items[0].page,esc(c.from||"source"))+"</figcaption>"; }
 }
 function hydrate(root){
   root.querySelectorAll("figure.fig").forEach(f=>{
@@ -538,16 +598,44 @@ function hydrate(root){
     figFill(f);
   });
 }
+const okImg = u=>new Promise(r=>{ const i = new Image(), t = setTimeout(()=>r(false),6000); i.referrerPolicy = "no-referrer"; i.onload = ()=>{ clearTimeout(t); r(i.naturalWidth>80); }; i.onerror = ()=>{ clearTimeout(t); r(false); }; i.src = u; });
+const jget = async u=>(await fetchT(u,9000)).json(), enc = encodeURIComponent;
+async function genImg(q){
+  const url = "https://image.pollinations.ai/prompt/"+enc(q.slice(0,300))+"?width=768&height=768&nologo=true&seed="+(Math.random()*1e6|0);
+  await new Promise((ok,no)=>{ const im = new Image(); im.onload = ok; im.onerror = no; im.src = url; setTimeout(no,90000); });
+  return url;
+}
+async function imgTavily(q){
+  const r = await tavilyCall({query:q,max_results:1,include_images:true}), urls = (r.images||[]).map(x=>typeof x==="string"?x:x.url).filter(u=>/^https:\/\//.test(u)).slice(0,6), ok = [];
+  for(const u of urls){ if(ok.length>=3) break; if(await okImg(u)) ok.push({src:u,page:u,title:q}); }
+  return ok.length ? {items:ok,from:"web image search"} : null;
+}
+async function imgCommons(q){
+  for(const qq of [q,q.split(/\s+/).slice(0,3).join(" ")]){
+    const j = await jget("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&gsrsearch="+enc(qq+" filetype:bitmap"));
+    const items = Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).map(p=>{ const ii = p.imageinfo && p.imageinfo[0]; return ii && /^image\/(jpeg|png|webp)$/.test(ii.mime) && ii.thumburl ? {src:ii.thumburl,page:ii.descriptionurl,title:p.title.replace(/^File:/,"").replace(/\.[a-z]+$/i,"")} : null; }).filter(Boolean).slice(0,3);
+    if(items.length) return {items,from:"Wikimedia Commons"};
+  }
+  return null;
+}
+async function imgOpenverse(q){
+  const j = await jget("https://api.openverse.org/v1/images/?page_size=6&mature=false&q="+enc(q));
+  const items = (j.results||[]).filter(x=>x.thumbnail&&/^https:\/\//.test(x.thumbnail)).slice(0,3).map(x=>({src:x.thumbnail,page:x.foreign_landing_url||x.url,title:x.title||q}));
+  return items.length ? {items,from:"Openverse"} : null;
+}
+async function imgWiki(q){
+  const j = await jget("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=600&gsrsearch="+enc(q));
+  const items = Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).filter(p=>p.thumbnail).slice(0,3).map(p=>({src:p.thumbnail.source,page:"https://en.wikipedia.org/?curid="+p.pageid,title:p.title}));
+  return items.length ? {items,from:"Wikipedia"} : null;
+}
 async function loadFig(kind,q,k){
   try{
-    if(kind==="draw"){
-      const url = "https://image.pollinations.ai/prompt/"+encodeURIComponent(q)+"?width=768&height=768&nologo=true&seed="+(Math.random()*1e6|0);
-      await new Promise((ok,no)=>{ const im = new Image(); im.onload = ok; im.onerror = no; im.src = url; setTimeout(no,90000); });
-      imgCache.set(k,{state:"ok",url});
-    }else{
-      const j = await (await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&gsrsearch="+encodeURIComponent(q+" filetype:bitmap"))).json();
-      const items = Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).map(p=>{ const ii = p.imageinfo && p.imageinfo[0]; return ii && /^image\/(jpeg|png|webp)$/.test(ii.mime) && ii.thumburl ? {src:ii.thumburl,page:ii.descriptionurl,title:p.title.replace(/^File:/,"").replace(/\.[a-z]+$/i,"")} : null; }).filter(Boolean).slice(0,3);
-      imgCache.set(k, items.length ? {state:"ok",items} : {state:"fail",msg:"No image found for “"+q+"”."});
+    if(kind==="draw") imgCache.set(k,{state:"ok",url:await genImg(q)});
+    else{
+      let r = null;
+      for(const t of [...(S.tavily?[imgTavily]:[]),imgCommons,imgOpenverse,imgWiki]){ try{ const x = await t(q); if(x && x.items.length){ r = x; break; } }catch(e){} }
+      if(r) imgCache.set(k,{state:"ok",items:r.items,from:r.from});
+      else{ try{ imgCache.set(k,{state:"ok",gen:true,url:await genImg(q)}); }catch(e){ imgCache.set(k,{state:"fail",msg:"No image found for “"+q+"”."}); } }
     }
   }catch(e){ imgCache.set(k,{state:"fail",msg:kind==="draw"?"Couldn’t generate that image right now.":"Couldn’t load images right now."}); }
   hydrate(log);
@@ -578,7 +666,7 @@ regTool("read_file","Read a text file from the project. Optional start and end l
 },{fs:true});
 regTool("write_file","Create or overwrite a file in the project. The person is asked to approve each write.","{path, content}",async a=>{
   if(!S.canWrite) throw new Error("Edits are turned off in Workspace settings");
-  const c = String(a.content??""); if(!confirm("014 wants to write “"+a.path+"” ("+c.length+" characters).\nAllow?")) throw new Error("The person declined this edit");
+  const c = String(a.content??""); if(!confirm("015 wants to write “"+a.path+"” ("+c.length+" characters).\nAllow?")) throw new Error("The person declined this edit");
   const w = await (await resolve(a.path,{file:true,create:true})).createWritable(); await w.write(c); await w.close();
   return "Wrote "+c.length+" characters to "+a.path+(idx?" (the search index is now slightly out of date)":"");
 },{fs:true});
@@ -680,7 +768,7 @@ let plugins = []; try{ plugins = JSON.parse(localStorage.getItem("p012")||"[]");
 const savePl = ()=>{ try{ localStorage.setItem("p012",JSON.stringify(plugins)); }catch(e){} };
 const subst = (str,a,mode)=>String(str).replace(/\{\{(\w+)\}\}/g,(m,k)=>{ const v = String(a[k]??""); return mode==="url" ? encodeURIComponent(v) : mode==="json" ? JSON.stringify(v).slice(1,-1) : v; });
 async function runPlugin(p,a){
-  if(!p.auto && !confirm("014 wants to run your plugin “"+p.name+"” with:\n"+JSON.stringify(a).slice(0,300)+"\nAllow?")) throw new Error("The person declined to run this tool");
+  if(!p.auto && !confirm("015 wants to run your plugin “"+p.name+"” with:\n"+JSON.stringify(a).slice(0,300)+"\nAllow?")) throw new Error("The person declined to run this tool");
   if(p.type==="js") return sandbox("js",p.cfg,a);
   const c = JSON.parse(p.cfg), url = subst(c.url,a,"url");
   if(!/^https?:\/\//i.test(url)) throw new Error("Plugin URL must start with http:// or https://");
@@ -714,11 +802,11 @@ $("plAdd").onclick = ()=>{
   if(type==="http"){ try{ if(!JSON.parse(cfg).url) throw 0; }catch(e){ note("HTTP plugins need valid JSON with at least a url."); return; } }
   plugins = plugins.filter(p=>p.name!==name);
   plugins.push({name,type,cfg,desc:$("plDesc").value.trim().slice(0,200)||name,args:$("plArgs").value.split(",").map(x=>x.trim()).filter(Boolean),auto:$("plAuto").checked,on:true});
-  savePl(); loadPlugins(); renderPlugins(); ["plName","plArgs","plDesc","plCfg"].forEach(id=>$(id).value = ""); note("Plugin added. Turn on Agent mode so 014 can use it.");
+  savePl(); loadPlugins(); renderPlugins(); ["plName","plArgs","plDesc","plCfg"].forEach(id=>$(id).value = ""); note("Plugin added. Turn on Agent mode so 015 can use it.");
 };
 $("openDir").onclick = async ()=>{
   if(!window.showDirectoryPicker){ note("Opening folders needs Chrome or Edge on a computer."); return; }
-  try{ dir = await showDirectoryPicker({mode:"readwrite"}); idx = null; $("dirInfo").textContent = "Open: "+dir.name; $("indexBtn").disabled = false; $("idxStatus").textContent = "Press Index project so 014 can search your code, or just turn on Agent mode to let it browse files."; }catch(e){}
+  try{ dir = await showDirectoryPicker({mode:"readwrite"}); idx = null; $("dirInfo").textContent = "Open: "+dir.name; $("indexBtn").disabled = false; $("idxStatus").textContent = "Press Index project so 015 can search your code, or just turn on Agent mode to let it browse files."; }catch(e){}
 };
 $("indexBtn").onclick = indexProject;
 loadPlugins(); renderPlugins();
@@ -869,13 +957,13 @@ async function learn(prompt,topic,source,okMsg,useWeb){
 }
 $("exploreBtn").onclick = async ()=>{
   const t = $("topic").value.trim(); if(!t) return;
-  await learn("You are 014, building long-term knowledge. "+(S.web?"Research the topic below using web search and your own knowledge. ":"Study the topic below from your own knowledge and flag anything that may have changed recently. ")+"Reply with ONLY JSON: {\"notes\":[\"...\"]} containing 5 to 8 distinct, accurate, self-contained notes (1 to 2 sentences each) covering the essentials, key terms, recent developments, and misconceptions. Topic: "+t,t.slice(0,80),S.web?"researched":"explored","Learned N notes about this topic.",true);
+  await learn("You are 015, building long-term knowledge. "+(S.web?"Research the topic below using web search and your own knowledge. ":"Study the topic below from your own knowledge and flag anything that may have changed recently. ")+"Reply with ONLY JSON: {\"notes\":[\"...\"]} containing 5 to 8 distinct, accurate, self-contained notes (1 to 2 sentences each) covering the essentials, key terms, recent developments, and misconceptions. Topic: "+t,t.slice(0,80),S.web?"researched":"explored","Learned N notes about this topic.",true);
   $("topic").value = "";
 };
 $("teachBtn").onclick = async ()=>{
   const t = $("teach").value.trim(); if(!t) return;
   if(t.length<=1500){ addMem(t,"taught","taught"); $("memStatus").textContent = "Learned it."; $("teach").value = ""; return; }
-  await learn("You are 014, learning from material the person gave you. Extract the most important, accurate facts as ONLY JSON: {\"notes\":[\"...\"]} with up to 8 self-contained notes (1 to 2 sentences each). Material:\n\n"+t.slice(0,60000),"taught","taught","Learned N notes from that material.",false);
+  await learn("You are 015, learning from material the person gave you. Extract the most important, accurate facts as ONLY JSON: {\"notes\":[\"...\"]} with up to 8 self-contained notes (1 to 2 sentences each). Material:\n\n"+t.slice(0,60000),"taught","taught","Learned N notes from that material.",false);
   $("teach").value = "";
 };
 
@@ -892,7 +980,7 @@ $("memBtn").onclick = ()=>{ $("panel").hidden = !$("panel").hidden; };
 $("setBtn").onclick = ()=>{ $("setPanel").hidden = !$("setPanel").hidden; };
 $("saveSet").onclick = ()=>{
   S.key = $("key").value.trim(); S.model = $("model").value.trim() || "gemini-3.8-flash"; S.web = $("web").checked; S.think = $("think").checked; S.effort = $("effort").value;
-  S.voice = $("voiceSel").value; S.name = $("pname").value.trim().slice(0,40); S.about = $("pabout").value.trim().slice(0,500); noGround = false;
+  S.voice = $("voiceSel").value; S.tavily = $("tkey").value.trim(); S.name = $("pname").value.trim().slice(0,40); S.about = $("pabout").value.trim().slice(0,500); noGround = false;
   save(); $("setPanel").hidden = true; if(!cur) hero();
 };
 const look = fromAccent=>{ S.theme = $("theme").value; S.font = $("font").value; S.anim = $("anim").checked; if(fromAccent===true){ S.accent = $("accent").value; S.accentCustom = true; } applyLook(); syncAccentUI(); renderThemes(); save(); };
@@ -900,13 +988,13 @@ const look = fromAccent=>{ S.theme = $("theme").value; S.font = $("font").value;
 $("accent").oninput = ()=>look(true); $("accent").onchange = ()=>look(true);
 $("accReset").onclick = ()=>{ S.accentCustom = false; applyLook(); syncAccentUI(); save(); };
 ["#5b4bff","#e5484d","#12a594","#f76808","#d6409f","#3e63dd"].forEach(c=>{ const b = document.createElement("button"); b.type = "button"; b.className = "swb"; b.style.background = c; b.setAttribute("aria-label","Accent "+c); b.onclick = ()=>{ $("accent").value = c; look(true); }; $("sw").appendChild(b); });
-$("key").value = S.key; $("model").value = S.model; $("web").checked = S.web; $("think").checked = S.think; $("effort").value = S.effort;
+$("key").value = S.key; $("tkey").value = S.tavily||""; $("model").value = S.model; $("web").checked = S.web; $("think").checked = S.think; $("effort").value = S.effort;
 $("theme").value = S.theme; $("accent").value = S.accent; $("font").value = S.font; $("anim").checked = S.anim; $("pname").value = S.name; $("pabout").value = S.about;
 applyLook(); syncAccentUI(); renderThemes();
 if(!S.key) $("setPanel").hidden = false;
 if(innerWidth<760) document.body.classList.add("sideHide");
 $("agent").checked = S.agent; $("ctx").checked = S.ctx; $("canWrite").checked = S.canWrite;
-$("agent").onchange = ()=>{ S.agent = $("agent").checked; save(); note(S.agent ? "Agent mode on: 014 can plan, use tools, and check its own work." : "Agent mode off."); };
+$("agent").onchange = ()=>{ S.agent = $("agent").checked; save(); note(S.agent ? "Agent mode on: 015 can plan, use tools, and check its own work." : "Agent mode off."); };
 $("ctx").onchange = ()=>{ S.ctx = $("ctx").checked; save(); }; $("canWrite").onchange = ()=>{ S.canWrite = $("canWrite").checked; save(); };
 $("wsBtn").onclick = ()=>{ $("wsPanel").hidden = !$("wsPanel").hidden; };
 if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = fillVoices; fillVoices(); }
